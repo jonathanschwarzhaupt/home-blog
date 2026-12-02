@@ -54,7 +54,7 @@ func commonHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Security-Policy",
 			"default-src 'self'; "+
-			"script-src 'self' https://cloud.umami.is; "+
+			"script-src 'self' 'inline-speculation-rules' https://cloud.umami.is; "+
 			"connect-src 'self' https://cloud.umami.is https://gateway.umami.is")
 		w.Header().Set("Referrer-Policy", "origin-when-cross-origin")
 		w.Header().Set("X-Content-Type-Options", "nosniff")

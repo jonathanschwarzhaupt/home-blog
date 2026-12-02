@@ -42,6 +42,7 @@ templ Shell(title, current string) {
 			<script src="/eigen/eigen.js" defer></script>
 			<link rel="icon" type="image/png" href="/static/favicon.png"/>
 			<link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed.xml"/>
+			@speculationRules()
 			if !Features.Admin {
 				<script defer src="https://cloud.umami.is/script.js" data-website-id="709afd39-39d8-438d-bbc7-a094daad561d"></script>
 			}
@@ -51,6 +52,17 @@ templ Shell(title, current string) {
 			{ children... }
 		</body>
 	</html>
+}
+
+// speculationRules has Chromium fetch a page as soon as the pointer rests
+// on its link, so with the view transitions in site.css moving between
+// pages feels like one app. Prefetch only, not prerender: a prerendered
+// page would run analytics for a visit that may never happen. The CSP
+// allows it via 'inline-speculation-rules'.
+templ speculationRules() {
+	<script type="speculationrules">
+		{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/admin/*"}}, {"not": {"href_matches": "/feed.xml"}}]}, "eagerness": "moderate"}]}
+	</script>
 }
 
 // Page is every page but Home: a strip of the valley under the nav, the
@@ -65,33 +77,42 @@ templ Page(title, current string) {
 	}
 }
 
+// siteNav is the glass pill: the beaver mark home, then the sections. On a
+// phone it moves to the bottom of the screen and each section shrinks to
+// its icon (the label stays for screen readers).
 templ siteNav(current string) {
 	<nav class="site-nav" aria-label="Main">
-		<a href="/" class="site-nav-mark" aria-label="Home" title="Home">
-			<img src="/static/images/beaver.png" alt="" width="36" height="36"/>
+		<a
+			href="/"
+			class="site-nav-mark"
+			aria-label="Home"
+			title="Home"
+			if current == "home" {
+				aria-current="page"
+			}
+		>
+			<img src="/static/images/mark.jpg" alt="" width="40" height="40"/>
 		</a>
-		<div class="site-nav-links">
-			@navLinks(current)
-		</div>
-		<button type="button" class="site-nav-menu" popovertarget="site-menu">Menu</button>
-		<div id="site-menu" class="site-menu" popover>
-			@navLinks(current)
-		</div>
+		for _, item := range navItems {
+			@navLink(item.key, item.href, item.label, item.key == current)
+		}
+		if Features.Admin {
+			@navLink("admin", "/admin", "Admin", false)
+		}
 	</nav>
 }
 
-templ navLinks(current string) {
-	for _, item := range navItems {
-		<a
-			href={ templ.URL(item.href) }
-			if item.key == current {
-				aria-current="page"
-			}
-		>{ item.label }</a>
-	}
-	if Features.Admin {
-		<a href="/admin">Admin</a>
-	}
+templ navLink(key, href, label string, current bool) {
+	<a
+		href={ templ.URL(href) }
+		class="site-nav-link"
+		if current {
+			aria-current="page"
+		}
+	>
+		@navIcon(key)
+		<span class="site-nav-label">{ label }</span>
+	</a>
 }
 
 // SiteFooter is the copyright line and contact links. glass sits it on the
@@ -105,7 +126,7 @@ templ SiteFooter(glass bool) {
 	>
 		<div class="site-footer-owner">
 			if !glass {
-				<img src="/static/images/beaver.png" alt="" width="24" height="24"/>
+				<img src="/static/images/mark.jpg" alt="" width="24" height="24"/>
 			}
 			<span>© { copyrightYear() } Jonathan Schwarzhaupt · Munich</span>
 		</div>

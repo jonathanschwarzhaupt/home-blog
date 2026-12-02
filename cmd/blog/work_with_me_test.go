@@ -30,7 +30,7 @@ func TestWorkWithMe_RendersOffersAndContact(t *testing.T) {
 	assert.Equal(t, rs.StatusCode, http.StatusOK)
 
 	html := string(body)
-	assert.StringContains(t, html, `<a href="/work-with-me" aria-current="page">Work with me</a>`)
+	assert.StringContains(t, html, `<a href="/work-with-me" class="site-nav-link" aria-current="page">`)
 	assert.StringContains(t, html, "Data readiness review")
 	assert.StringContains(t, html, `data-copy="jonathan.schwarzhaupt@gmail.com"`)
 }
