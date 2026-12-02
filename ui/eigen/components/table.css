@@ -1,0 +1,84 @@
+@layer eigen-components {
+  /* A table of data. Only its own box scrolls sideways. */
+  .eigen-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+  .eigen-table th {
+    padding: var(--space-2) var(--space-4);
+    color: var(--muted-foreground);
+    font-weight: 500;
+    text-align: left;
+  }
+  .eigen-table td {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .eigen-table td:not(:has(> :is(form, .eigen-button, .eigen-check))) {
+    max-width: 22rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .eigen-table :is(th, td):first-child { padding-inline-start: var(--space-6); }
+  .eigen-table :is(th, td):last-child { padding-inline-end: var(--space-6); }
+  .eigen-table [data-num] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .eigen-table td[data-null] {
+    color: var(--muted-foreground);
+    font-style: italic;
+  }
+  .eigen-table tbody tr:hover { background: var(--hover); }
+
+  /* A column to sort by is a link: the server sorts. */
+  .eigen-table th a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    outline: none;
+  }
+  .eigen-table th a:hover { color: var(--foreground); }
+  .eigen-table th a:focus-visible {
+    border-radius: var(--radius-sm);
+    box-shadow: var(--focus);
+  }
+  .eigen-table th[aria-sort] { color: var(--foreground); }
+  .eigen-table th[aria-sort] a::after {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    background: currentColor;
+    -webkit-mask: url("../icons/chevron-down.svg") center / contain no-repeat;
+    mask: url("../icons/chevron-down.svg") center / contain no-repeat;
+  }
+  .eigen-table th[aria-sort="ascending"] a::after { rotate: 180deg; }
+  .eigen-table :is(th, td):has(> .eigen-check) { width: 1%; }
+
+  /* A head that stays while the rows scroll under it. */
+  .eigen-table[data-sticky] th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: var(--press);
+    background: var(--card);
+  }
+  /* A cell that edits itself: the field brings its own space. */
+  .eigen-table td[data-edit] {
+    padding-block: 0;
+    padding-inline: var(--space-1);
+  }
+  .eigen-table td[data-edit]:first-child { padding-inline-start: var(--space-3); }
+  /* A cell with only a round button in it. */
+  .eigen-table td:has(> .eigen-button[data-icon]) {
+    width: 1%;
+    padding-block: 0;
+    padding-inline: 0 var(--space-2);
+    text-align: right;
+  }
+}

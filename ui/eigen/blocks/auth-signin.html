@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <meta name="description" content="A sign-in page in plain HTML and CSS. GitHub or an email link, no password. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <main>
+    <section class="eigen-centered">
+      <!-- Logo -->
+      <header class="eigen-page">
+        <a href="#" aria-label="Home" class="eigen-heading">Acme</a>
+      </header>
+      <!-- Sign in -->
+      <div>
+        <div>
+          <h1 class="eigen-title eigen-center">Sign in</h1>
+          <div class="eigen-stack" data-gap="3">
+            <button type="button" class="eigen-button"><i class="eigen-icon eigen-icon-git-hub" data-size="s"></i>Continue with GitHub</button>
+            <div class="eigen-or" aria-hidden="true">or</div>
+            <div class="eigen-field">
+              <label for="email">Email</label>
+              <input id="email" class="eigen-input" type="email" placeholder="ada@example.com" autocomplete="off">
+            </div>
+            <button type="button" class="eigen-button" data-kind="primary">Send me a link</button>
+          </div>
+          <p class="eigen-small eigen-center eigen-muted">No password. The link works once.</p>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer>
+        <a href="#signin">Docs</a>
+        <a href="#signin">Terms</a>
+        <a href="#signin">Privacy</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

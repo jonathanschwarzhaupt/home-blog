@@ -1,0 +1,23 @@
+@layer eigen-components {
+  @media (prefers-reduced-motion: reduce) {
+    .eigen-dot,
+    .eigen-skeleton,
+    .eigen-bar { animation: none; }
+  }
+}
+
+@keyframes eigen-breathe {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--live) 55%, transparent); }
+  70% { box-shadow: 0 0 0 4px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes eigen-pulse {
+  50% { opacity: 0.5; }
+}
+@keyframes eigen-blink {
+  50% { opacity: 0.35; }
+}
+@keyframes eigen-bar-line {
+  from { box-shadow: 0 1px 0 transparent; }
+  to { box-shadow: 0 1px 0 var(--border); }
+}

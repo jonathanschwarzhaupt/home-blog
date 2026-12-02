@@ -1,0 +1,56 @@
+@layer eigen-components {
+  /* A face: initials, or a picture. */
+  .eigen-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    user-select: none;
+  }
+  .eigen-avatar[data-size] {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.25rem;
+  }
+  /* A picture in place of the initials. */
+  .eigen-avatar > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Several people in little space. Each overlaps the one before it. */
+  .eigen-avatar-group { display: inline-flex; }
+  .eigen-avatar-group > .eigen-avatar { box-shadow: 0 0 0 2px var(--background); }
+  .eigen-card .eigen-avatar-group > .eigen-avatar { box-shadow: 0 0 0 2px var(--card); }
+  .eigen-avatar-group > .eigen-avatar + .eigen-avatar { margin-inline-start: calc(-1 * var(--space-2)); }
+}
+
+@layer eigen-components {
+  /* App icon: a logo on a white tile in both themes, or a letter on ink. */
+  .eigen-app-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.375rem;
+    overflow: hidden;
+    border-radius: 28%;
+    background: white;
+    box-shadow: 0 0 0 1px color-mix(in oklab, black 8%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .eigen-app-icon[data-large] { width: 2.75rem; height: 2.75rem; font-size: 1.125rem; }
+  .eigen-app-icon[data-letter] { background: var(--foreground); color: var(--background); box-shadow: none; }
+  .eigen-app-icon > img { width: 100%; height: 100%; object-fit: contain; }
+}

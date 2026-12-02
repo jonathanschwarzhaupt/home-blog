@@ -1,0 +1,64 @@
+@layer eigen-components {
+  /* An item that opens what is under it in place. */
+  .eigen-expand { position: relative; }
+  .eigen-expand::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--item-edge, var(--space-5));
+    right: var(--item-edge, var(--space-5));
+    height: 1px;
+    background: var(--border);
+  }
+  .eigen-expand > summary {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: var(--row);
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--item-edge, var(--space-5));
+    font-weight: 500;
+    list-style: none;
+    outline: none;
+    cursor: pointer;
+  }
+  .eigen-expand > summary::-webkit-details-marker { display: none; }
+  .eigen-expand > summary::after {
+    content: "";
+    position: absolute;
+    inset: var(--inset);
+    z-index: -1;
+    border-radius: var(--lit);
+  }
+  .eigen-expand > summary:is(:hover, :focus-visible)::after {
+    background: var(--hover);
+  }
+  .eigen-expand > summary .eigen-chevron { transition: rotate var(--fast) var(--ease); }
+  .eigen-expand[open] > summary .eigen-chevron { rotate: 90deg; }
+  .eigen-expand > div > .eigen-item:first-child::before { display: block; }
+
+  /* Quiet: a few words that open more words under them. No line, no light,
+     the size of the text around it. The chevron says it opens. */
+  .eigen-expand[data-quiet] { color: var(--muted-foreground); }
+  .eigen-expand[data-quiet]::before,
+  .eigen-expand[data-quiet] > summary::after { display: none; }
+  .eigen-expand[data-quiet] > summary {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 0;
+    gap: var(--space-1);
+    padding: var(--space-1) 0;
+    font-weight: inherit;
+  }
+  .eigen-expand[data-quiet] > summary .eigen-item-name { font-weight: inherit; }
+  .eigen-expand[data-quiet] > summary:is(:hover, :focus-visible) { color: var(--foreground); }
+  .eigen-list > .eigen-expand:first-child::before { display: none; }
+  /* A lit item and the lines next to it give way, as for any other item. */
+  .eigen-expand:has(> summary:is(:hover, :focus-visible))::before,
+  .eigen-expand:has(> summary:is(:hover, :focus-visible)) > div > .eigen-item:first-child::before,
+  .eigen-expand:not([open]):has(> summary:is(:hover, :focus-visible)) + :is(.eigen-expand, .eigen-item)::before,
+  .eigen-expand[open]:has(> div > :is(a, button, label).eigen-item:last-child:is(:hover, :focus-visible)) + :is(.eigen-expand, .eigen-item)::before {
+    opacity: 0;
+  }
+}

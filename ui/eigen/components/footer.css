@@ -1,0 +1,61 @@
+@layer eigen-components {
+  /* Footer: a brand, columns of links, one last line. */
+  .eigen-footer {
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .eigen-footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+  .eigen-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    grid-column: 1 / -1;
+  }
+  .eigen-footer-brand > a { color: var(--foreground); }
+  .eigen-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .eigen-footer-column > h2 {
+    margin-block-end: var(--space-2);
+    color: var(--foreground);
+    font-weight: 500;
+  }
+  /* Big enough to hit with a finger. */
+  .eigen-footer-column > a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .eigen-footer-column > a:hover { color: var(--foreground); }
+  .eigen-footer-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    margin-block-start: var(--space-8);
+  }
+  @media (min-width: 40rem) {
+    .eigen-footer { padding-block: 4rem var(--space-8); }
+    .eigen-footer-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    /* The brand, then one column for each column of links, however many. */
+    .eigen-footer-columns {
+      grid-template-columns: 1.6fr;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+    .eigen-footer-brand { grid-column: auto; }
+  }
+}
