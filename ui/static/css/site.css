@@ -789,14 +789,24 @@ body {
   line-height: 18px;
 }
 
+/* The beaver bar is drawn, not a border: a thick border-left on a rounded
+   box curves into a bracket at the corners. */
 .so-what {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 20px 24px;
-  border-left: 3px solid var(--beaver);
+  padding: 20px 24px 20px 34px;
   border-radius: var(--radius-lg);
   background: var(--card);
+}
+.so-what::before {
+  content: "";
+  position: absolute;
+  inset: 20px auto 20px 16px;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--beaver);
 }
 .so-what-label {
   color: var(--beaver);
