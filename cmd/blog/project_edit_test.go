@@ -21,6 +21,12 @@ func TestProjectEdit_LoadsExistingProject(t *testing.T) {
 	var gotSlug string
 
 	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{{ID: 7, Name: "Homelab", OrderKey: 2.5}}, nil
+		},
+		ListPostsByProjectSlugFunc: func(ctx context.Context, slug string) ([]database.Post, error) {
+			return nil, nil
+		},
 		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
 			gotSlug = slug
 			return database.Project{
@@ -62,6 +68,12 @@ func TestProjectEdit_LoadsExistingProject(t *testing.T) {
 
 func TestProjectEdit_NotFound_WhenProjectDoesNotExist(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{{ID: 7, Name: "Homelab", OrderKey: 2.5}}, nil
+		},
+		ListPostsByProjectSlugFunc: func(ctx context.Context, slug string) ([]database.Post, error) {
+			return nil, nil
+		},
 		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
 			return database.Project{}, pgx.ErrNoRows
 		},
@@ -85,6 +97,12 @@ func TestProjectUpdate_Valid(t *testing.T) {
 	var gotParams database.UpdateProjectParams
 
 	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{{ID: 7, Name: "Homelab", OrderKey: 2.5}}, nil
+		},
+		ListPostsByProjectSlugFunc: func(ctx context.Context, slug string) ([]database.Post, error) {
+			return nil, nil
+		},
 		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
 			return database.Project{ID: 7, Name: "Homelab", Slug: slug}, nil
 		},
@@ -128,6 +146,12 @@ func TestProjectUpdate_InvalidOrderKeyReRendersForm(t *testing.T) {
 	updateCallCount := 0
 
 	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{{ID: 7, Name: "Homelab", OrderKey: 2.5}}, nil
+		},
+		ListPostsByProjectSlugFunc: func(ctx context.Context, slug string) ([]database.Post, error) {
+			return nil, nil
+		},
 		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
 			return database.Project{ID: 7, Name: "Homelab", Slug: slug}, nil
 		},
@@ -167,6 +191,12 @@ func TestProjectUpdate_BlankCreatedAtReRendersForm(t *testing.T) {
 	updateCallCount := 0
 
 	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{{ID: 7, Name: "Homelab", OrderKey: 2.5}}, nil
+		},
+		ListPostsByProjectSlugFunc: func(ctx context.Context, slug string) ([]database.Post, error) {
+			return nil, nil
+		},
 		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
 			return database.Project{ID: 7, Name: "Homelab", Slug: slug}, nil
 		},
@@ -198,6 +228,12 @@ func TestProjectUpdate_BlankCreatedAtReRendersForm(t *testing.T) {
 
 func TestProjectUpdate_NotFound_WhenProjectDoesNotExist(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{{ID: 7, Name: "Homelab", OrderKey: 2.5}}, nil
+		},
+		ListPostsByProjectSlugFunc: func(ctx context.Context, slug string) ([]database.Post, error) {
+			return nil, nil
+		},
 		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
 			return database.Project{}, pgx.ErrNoRows
 		},
@@ -220,4 +256,80 @@ func TestProjectUpdate_NotFound_WhenProjectDoesNotExist(t *testing.T) {
 	defer rs.Body.Close()
 
 	assert.Equal(t, rs.StatusCode, http.StatusNotFound)
+}
+
+func TestMovedOrderKey(t *testing.T) {
+	keys := []float64{1, 2, 4, 8}
+
+	tests := []struct {
+		name   string
+		i      int
+		up     bool
+		want   float64
+		wantOK bool
+	}{
+		{name: "first can't go up", i: 0, up: true, wantOK: false},
+		{name: "second up goes before the first", i: 1, up: true, want: 0, wantOK: true},
+		{name: "third up lands between first and second", i: 2, up: true, want: 1.5, wantOK: true},
+		{name: "second down lands between third and fourth", i: 1, up: false, want: 6, wantOK: true},
+		{name: "third down goes past the last", i: 2, up: false, want: 9, wantOK: true},
+		{name: "last can't go down", i: 3, up: false, wantOK: false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, ok := movedOrderKey(keys, tt.i, tt.up)
+			assert.Equal(t, ok, tt.wantOK)
+			if ok {
+				assert.Equal(t, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestProjectUpdate_MoveUpSavesTheKeyBeforeItsNeighbour(t *testing.T) {
+	var gotParams database.UpdateProjectParams
+
+	mockDB := &mocks.MockQuerier{
+		ListProjectsByOrderFunc: func(ctx context.Context) ([]database.Project, error) {
+			return []database.Project{
+				{ID: 1, Name: "Eigen", OrderKey: 1},
+				{ID: 2, Name: "Learning Go", OrderKey: 2},
+				{ID: 7, Name: "Homelab", OrderKey: 3},
+			}, nil
+		},
+		GetProjectBySlugFunc: func(ctx context.Context, slug string) (database.Project, error) {
+			return database.Project{ID: 7, Name: "Homelab", Slug: slug, OrderKey: 3}, nil
+		},
+		UpdateProjectFunc: func(ctx context.Context, arg database.UpdateProjectParams) (database.Project, error) {
+			gotParams = arg
+			return database.Project{ID: arg.ID}, nil
+		},
+	}
+
+	app := newTestApplicationWithDB(mockDB)
+
+	ts := httptest.NewServer(app.routes())
+	defer ts.Close()
+
+	client := ts.Client()
+	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+
+	form := url.Values{}
+	form.Set("description", "Kept")
+	form.Set("order_key", "3")
+	form.Set("created_at", "2026-01-01")
+	form.Set("move", "up")
+
+	rs, err := client.PostForm(ts.URL+"/projects/homelab/edit", form)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rs.Body.Close()
+
+	assert.Equal(t, rs.StatusCode, http.StatusSeeOther)
+	assert.Equal(t, gotParams.OrderKey, 1.5)
+	assert.Equal(t, gotParams.Description, "Kept")
 }

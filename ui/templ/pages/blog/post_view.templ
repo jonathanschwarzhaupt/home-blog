@@ -6,7 +6,8 @@ import (
 )
 
 // PostView is a single Note: title, a line of meta, the So What called out
-// before the body, and a short author card at the end.
+// before the body, and a short author card at the end. A post without a
+// slug is an unsaved preview (/admin/preview), marked as one.
 templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
 	@layout.Page(post.Title, "notes") {
 		<article class="detail" data-narrow>
@@ -25,7 +26,9 @@ templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
 						<a href={ templ.URL(TagFilterLink(tag)) } class="eigen-badge">{ tag }</a>
 					}
 				</div>
-				if layout.Features.Admin {
+				if layout.Features.Admin && post.Slug == "" {
+					<p class="preview-note">Preview · not saved</p>
+				} else if layout.Features.Admin {
 					@postAdminActions(post.Slug)
 				}
 			</div>

@@ -39,6 +39,9 @@ templ Shell(title, current string) {
 			<link rel="preload" href="/static/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin/>
 			<link rel="stylesheet" href="/eigen/eigen.css"/>
 			<link rel="stylesheet" href="/static/css/site.css"/>
+			if Features.Admin {
+				<link rel="stylesheet" href="/static/css/admin.css"/>
+			}
 			<script src="/eigen/eigen.js" defer></script>
 			<script src="/static/js/site.js" defer></script>
 			<link rel="icon" type="image/png" href="/static/favicon.png"/>
@@ -78,6 +81,21 @@ templ Page(title, current string) {
 	}
 }
 
+// AdminPage is every admin page: the valley after hours in the banner, the
+// flash from the last save, then the page in the shared column. No footer;
+// only I see these.
+templ AdminPage(title, flash string) {
+	@Shell(title+" · Admin", "admin") {
+		<div class="site-banner" data-admin aria-hidden="true"></div>
+		<main class="site-main admin">
+			if flash != "" {
+				<p class="admin-flash" role="status">{ flash }</p>
+			}
+			{ children... }
+		</main>
+	}
+}
+
 // siteNav is the glass pill: the beaver mark home, then the sections. On a
 // phone it moves to the bottom of the screen and each section shrinks to
 // its icon (the label stays for screen readers).
@@ -98,7 +116,7 @@ templ siteNav(current string) {
 			@navLink(item.key, item.href, item.label, item.key == current)
 		}
 		if Features.Admin {
-			@navLink("admin", "/admin", "Admin", false)
+			@navLink("admin", "/admin", "Admin", current == "admin")
 		}
 	</nav>
 }
@@ -107,6 +125,9 @@ templ navLink(key, href, label string, current bool) {
 	<a
 		href={ templ.URL(href) }
 		class="site-nav-link"
+		if key == "admin" {
+			data-admin
+		}
 		if current {
 			aria-current="page"
 		}

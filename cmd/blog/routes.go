@@ -39,6 +39,7 @@ func (app *application) routes() http.Handler {
 		mux.Handle("POST /projects/{slug}/edit", dynamic.ThenFunc(app.projectUpdate))
 		mux.Handle("POST /projects/{slug}/delete", dynamic.ThenFunc(app.projectDelete))
 		mux.Handle("GET /admin", dynamic.ThenFunc(app.adminDashboard))
+		mux.Handle("POST /admin/preview", dynamic.ThenFunc(app.postPreview))
 		mux.Handle("GET /admin/featured", dynamic.ThenFunc(app.manageFeatured))
 		mux.Handle("POST /admin/featured", dynamic.ThenFunc(app.manageFeaturedPost))
 		mux.Handle("GET /admin/order", dynamic.ThenFunc(app.manageOrder))
