@@ -27,8 +27,7 @@ const (
 // Shell is the reader-facing document: Eigen UI plus the site's own
 // stylesheet, the floating nav, and whatever the page puts in it. Home
 // uses it directly (full-bleed scene, its own closing footer); every other
-// page goes through Page. Admin pages still use Base (Tailwind/templui)
-// until they move over too.
+// page goes through Page, and admin pages through AdminPage.
 templ Shell(title, current string) {
 	<!DOCTYPE html>
 	<html lang="en">

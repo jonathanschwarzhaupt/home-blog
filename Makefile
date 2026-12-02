@@ -15,11 +15,11 @@ run/blog: features ?=
 run/blog-admin: addr ?= :4001
 
 .PHONY: run/blog
-run/blog: templ/generate css/build ## run blog (public mode by default; e.g. make run/blog features=admin addr=:4001)
+run/blog: templ/generate ## run blog (public mode by default; e.g. make run/blog features=admin addr=:4001)
 	go run ./cmd/blog -db-dsn=${BLOG_DB_DSN} -addr=${addr} -features=${features}
 
 .PHONY: run/blog-admin
-run/blog-admin: templ/generate css/build ## run blog in admin mode (shortcut for run/blog features=admin addr=:4001; override port: make run/blog-admin addr=:4002)
+run/blog-admin: templ/generate ## run blog in admin mode (shortcut for run/blog features=admin addr=:4001; override port: make run/blog-admin addr=:4002)
 	go run ./cmd/blog -db-dsn=${BLOG_DB_DSN} -addr=${addr} -features=admin
 
 .PHONY: dev/blog
@@ -29,18 +29,6 @@ dev/blog: ## run blog in public mode with hot reload (air)
 .PHONY: dev/blog-admin
 dev/blog-admin: ## run blog in admin mode with hot reload (air)
 	mise exec -- air -c .air.blog-admin.toml
-
-.PHONY: css/before_build
-css/before_build:
-	@cp ui/static/css/main.css /tmp/main.css.before-audit 2>/dev/null || true
-
-.PHONY: css/build
-css/build: ## compile Tailwind CSS to ui/static/css/main.css
-	mise exec -- tailwindcss -i ./ui/css/input.css -o ./ui/static/css/main.css --minify
-
-.PHONY: css/watch
-css/watch: ## rebuild Tailwind CSS on file changes, for local development
-	mise exec -- tailwindcss -i ./ui/css/input.css -o ./ui/static/css/main.css --watch
 
 .PHONY: db/migrations/up
 db/migrations/up: confirm ## apply all up migrations
@@ -71,8 +59,7 @@ confirm:
 # ==================================================================================== #
 
 .PHONY: audit
-audit: templ/generate css/before_build css/build ## run quality control checks
-	@diff -q ui/static/css/main.css /tmp/main.css.before-audit >/dev/null 2>&1 && rm -f /tmp/main.css.before-audit || (rm -f /tmp/main.css.before-audit && echo "ui/static/css/main.css was stale and has been rebuilt — review and include it in your commit" && exit 1)
+audit: templ/generate ## run quality control checks
 	go mod tidy -diff
 	go mod verify
 	go vet ./...
@@ -93,7 +80,7 @@ tidy: ## tidy modfiles and format .go files
 linker_flags = '-s'
 
 .PHONY: build/blog
-build/blog: templ/generate css/build ## build the blog binary (runs in either mode via -features)
+build/blog: templ/generate ## build the blog binary (runs in either mode via -features)
 	go build -ldflags=${linker_flags} -o=./bin/blog ./cmd/blog
 
 .PHONY: build/migrate

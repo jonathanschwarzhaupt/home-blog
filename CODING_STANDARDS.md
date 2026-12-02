@@ -1,8 +1,8 @@
 # Coding Standards
 
-This project follows the architectural patterns from *Let's Go* and *Let's Go Further* by Alex Edwards (reference copies: `docs/references/lets-go.html/` and `docs/references/lets-go-further.html/`), adapted for this project's single-binary, two-mode shape (see ADR-0003), templ/templui instead of `html/template`, and Postgres (Neon) instead of MySQL. *Let's Go Further* builds a JSON API (the "Greenlight" movies app) — anything specific to JSON responses is ignored; the operational patterns (connection pooling, migrations, advanced CRUD, pagination, rate limiting, graceful shutdown, metrics, build/release) apply regardless of response format. Where this document contradicts either book, this document wins — the deviations are deliberate and explained below.
+This project follows the architectural patterns from *Let's Go* and *Let's Go Further* by Alex Edwards (reference copies: `docs/references/lets-go.html/` and `docs/references/lets-go-further.html/`), adapted for this project's single-binary, two-mode shape (see ADR-0003), templ instead of `html/template`, and Postgres (Neon) instead of MySQL. *Let's Go Further* builds a JSON API (the "Greenlight" movies app) — anything specific to JSON responses is ignored; the operational patterns (connection pooling, migrations, advanced CRUD, pagination, rate limiting, graceful shutdown, metrics, build/release) apply regardless of response format. Where this document contradicts either book, this document wins — the deviations are deliberate and explained below.
 
-Component reference: `docs/references/templui/llms.txt` documents the templui component catalog.
+Component reference: `ui/eigen/docs/` documents the Eigen UI components (see ADR-0011).
 
 The database layer (sqlc + goose, `internal/database` generated / `internal/models` hand-written) and the `options.go` config pattern follow `jonathanschwarzhaupt/go-cookbook`'s established convention, not the books' hand-rolled model / inline-flags approach.
 
@@ -34,10 +34,11 @@ One binary, two runtime modes, sharing one `internal/` tree:
 ├── sqlc.yaml
 └── ui/
     ├── templ/
-    │   ├── layout/       # shared shell/nav (templui-based)
-    │   ├── pages/blog/   # home, post view, project view, about
-    │   └── pages/admin/  # compose, edit
-    └── static/           # CSS, vendored Alpine.js, images — embedded via embed.FS
+    │   ├── layout/       # Shell, Page, AdminPage, nav, footer
+    │   ├── pages/blog/   # reader pages
+    │   └── pages/admin/  # admin pages
+    ├── eigen/            # Eigen UI (our fork of moin UI), served at /eigen/
+    └── static/           # site.css, admin.css, site.js, fonts, images — embedded via embed.FS
 ```
 
 Each `cmd/*` package holds *application-specific* code only. `internal/` holds reusable, non-app-specific code and is import-restricted by the Go toolchain to this module — nothing outside the repo can import it, even though the repo is public.
@@ -252,7 +253,7 @@ sessionManager.Lifetime = 12 * time.Hour
 
 Public mode has no sessions at all — `sessionManager` stays `nil` there.
 
-## Templates (templ / templui)
+## Templates (templ)
 
 templ replaces `html/template` entirely — no runtime parsing, no template cache to build. `templ generate` compiles `.templ` files to Go at build time; the compiled binary is self-contained.
 
@@ -268,18 +269,17 @@ func (app *application) postView(w http.ResponseWriter, r *http.Request) {
 
 Shared layout/nav lives under `ui/templ/layout/` and is composed into every page component, mirroring the book's base-template inheritance but via ordinary Go function composition instead of `{{define}}`/`{{template}}` actions.
 
-**Gotcha:** a raw text node whose first word is `for`, `if`, or `switch` right after a tag closes (e.g. `</a> for evidence...`) makes `templ generate` misparse it as the start of a control-flow block instead of plain text. There is a real fix — wrap just that word in a Go string expression, e.g. `{ "for" }` — but the error message you get depends on nesting: at the top level of a `templ` block it names the actual problem (`for: unterminated ... to escape "for", "if", "switch" etc. with braces, e.g. '{ "for" }'`); nested inside another component's block argument (e.g. anything wrapped in `@layout.Base(...) { ... }`, which is effectively every real page) it instead surfaces as a much less obvious `expected nodes, but none were found` pointing at an unrelated line — that's the form you'll likely hit in practice.
+**Gotcha:** a raw text node whose first word is `for`, `if`, or `switch` right after a tag closes (e.g. `</a> for evidence...`) makes `templ generate` misparse it as the start of a control-flow block instead of plain text. There is a real fix — wrap just that word in a Go string expression, e.g. `{ "for" }` — but the error message you get depends on nesting: at the top level of a `templ` block it names the actual problem (`for: unterminated ... to escape "for", "if", "switch" etc. with braces, e.g. '{ "for" }'`); nested inside another component's block argument (e.g. anything wrapped in `@layout.Page(...) { ... }`, which is effectively every real page) it instead surfaces as a much less obvious `expected nodes, but none were found` pointing at an unrelated line — that's the form you'll likely hit in practice.
 
-### templui + Tailwind CSS
+### Eigen UI and the site's CSS
 
-Styling is [templui](https://templui.io) (a templ component library) on top of Tailwind CSS v4, both self-hosted — no CDN, no runtime JS framework beyond what a given templui component itself needs.
+Every page, reader and admin, is built on Eigen UI (`ui/eigen/`, our fork of moin UI; see ADR-0011). There is no CSS build step: the stylesheets are plain CSS, committed and embedded as they are.
 
-- **templui's CLI is a `go get -tool`** (`github.com/templui/templui/cmd/templui`), invoked as `go tool templui ...`, consistent with sqlc/templ/staticcheck. `templui init` (already run) wrote `.templui.json`, pointing `componentsDir`/`utilsDir` at `ui/templ/components`, `jsDir` at `ui/static/js`, `jsPublicPath` at `/static/js` — matching this project's existing `ui/templ`/`ui/static` layout rather than templui's own defaults (`components`/`assets/js`).
-- **`templui add <component>...`** copies a component's `.templ` source (and any JS it needs) directly into `ui/templ/components/` — committed, owned source, not a live dependency. **Unlike `internal/database` (sqlc-generated, never hand-edit, changes only go through `sql/queries/*.sql` + regenerate), templui components are meant to be hand-edited** — that's templui's whole "customize everything, own your code" model (shadcn-style), the opposite convention from sqlc. The only thing to watch for: re-running `templui add <component>` (or `--installed` to update everything) overwrites that file from templui's registry, silently discarding any local edits — treat that command as a deliberate, occasional "take the upstream version instead of mine" action, not something to run routinely. Only add components a page actually uses; don't bulk-install the whole catalog.
-- **Tailwind CSS is the standalone CLI binary**, managed via `mise` (`aqua:tailwindlabs/tailwindcss` in `mise.toml`) rather than npm — no `package.json`/`node_modules` needed even though Node is already available in this project's toolchain for other reasons. Invoked in the Makefile as `mise exec -- tailwindcss ...` rather than bare `tailwindcss`, since mise's per-project tool shims aren't guaranteed to be on `PATH` in every shell that might run `make` (a CI runner, a deploy script) the way they are in an interactive dev shell with `mise activate` sourced. `ui/css/input.css` is the source (Tailwind config lives in CSS itself in v4, not a JS config file, and its `@source "../templ"` directive is relative to `ui/css/`'s own location — if `input.css` ever moves, that path needs updating too, since a wrong `@source` fails silently by just omitting the missed utility classes, not with a build error); `make css/build` compiles it to `ui/static/css/main.css`, which is what's actually embedded via `//go:embed` in `ui/embed.go` — `ui/css/` itself is not embedded, it's build-time-only input. `run/blog`, `run/blog-admin`, and `build/blog` Makefile targets all depend on `css/build`, so the compiled CSS is never stale for local dev; `make audit` additionally fails loudly if rebuilding actually changes `ui/static/css/main.css` from what was on disk, catching a stale committed CSS file before it ships.
-- **Reader pages use Eigen UI, not Tailwind** (see ADR-0011): `layout.Shell`/`layout.Page`, Eigen classes plus `ui/static/css/site.css`, values in `ui/eigen/theme.css`, component reference in `ui/eigen/docs/`. Everything below about Tailwind and the personality theme applies to admin pages only, until they move over.
-- **Personality theme** (see ADR-0005), set once as CSS custom properties in `ui/css/input.css`'s `:root` block — warm paper background/ink (`#F4EFEA`/`#1d1f27`), a red-orange primary accent (`#f54e00`) and a mustard secondary accent (`--accent-secondary`, `#f7a501`), all sourced from PostHog's and MotherDuck's actual compiled CSS rather than a generic hue pick. Still no dark mode or theme switching shipped — but every value stays a semantic custom property, so a future dark variant is a values-only addition in that same block, not a `.templ` rewrite. A "boxy detail" layer sits on top of templui's unchanged shape (0.65rem radius, 1px borders stay put): nav links, tag/badge pills, the footer quip, and post titles render in a self-hosted JetBrains Mono (`--font-mono`, OFL-licensed, `ui/static/fonts/`) rather than the body's system-sans stack, and the footer's top border is a double rule instead of a hairline. Body copy is deliberately excluded from the monospace treatment to keep daily-writing prose readable.
-- **`ui/templ/components/utils/templui.go`** (copied by `templui init`) provides small helpers like `utils.TwMerge` for conflict-resolving combined Tailwind classes — use it when a component's classes are built up conditionally rather than hand-rolling string concatenation.
+- `ui/eigen/theme.css` holds the palette, fonts and radius. Colours live there, not in page CSS.
+- `ui/static/css/site.css` lays out the pages. It is unlayered, so it wins over Eigen's cascade layers without specificity fights.
+- `ui/static/css/admin.css` adds the admin pages (ledger-style form groups, the night banner). `layout.Shell` loads it only when `Features.Admin` is set.
+- Behaviour hangs off data attributes, handled by `ui/eigen/eigen.js` and `ui/static/js/site.js` (for example `data-confirm` on a form). The CSP blocks inline scripts and handlers, so never use `onsubmit=` or a templ `script` block.
+- Use an Eigen component before writing new CSS; write new CSS in the shape of what is already in `site.css` (a class per thing, `data-*` for variants).
 
 ### Post body markdown (`internal/markdown`)
 
@@ -289,21 +289,20 @@ Post `Body` is stored and edited as plain markdown source — no schema change, 
 
 Rendering errors from `markdown.Render` map to `serverError`, same as any other handler failure — not a silent fallback to the raw markdown text. In practice this is rare: CommonMark parsers render best-effort on malformed syntax rather than failing, so `Convert` only errors on genuine writer-level failures.
 
-Not yet done, deliberately out of scope for now: syntax highlighting for code blocks (`goldmark-highlighting` + `chroma` is a meaningfully heavier dependency than goldmark alone), a live preview in the compose/edit form, and markdown rendering for `SoWhat` or Project descriptions (both stay plain text).
+The note editor's Preview button posts the unsaved form to `/admin/preview` in a new tab (`formaction`/`formtarget`, no script), which renders it with `PostView` like a published note.
+
+Not yet done, deliberately out of scope for now: syntax highlighting for code blocks (`goldmark-highlighting` + `chroma` is a meaningfully heavier dependency than goldmark alone), and markdown rendering for `SoWhat` or Project descriptions (both stay plain text).
 
 ### Shared-layout feature flags (`ui/templ/layout/features.go`)
 
-`layout.Features` (a package-level `FeatureFlags` struct, currently just `Admin bool`) gates both which nav sections `base.templ` renders *and* which routes `routes()` registers (see ADR-0003) — the one deliberate package-level global in the codebase (see Dependency injection above). `main()` sets it once at startup from the parsed `-features` flag, before serving any requests, and it's never mutated afterward. Because the public routes (Home, Projects, About, feed) are always registered regardless of mode, admin mode's nav links to them are real links, not dead ones — unlike the old two-binary arrangement, where `blog-admin` rendered those links without actually serving them.
+`layout.Features` (a package-level `FeatureFlags` struct, currently just `Admin bool`) gates both which nav items `site.templ` renders *and* which routes `routes()` registers (see ADR-0003) — the one deliberate package-level global in the codebase (see Dependency injection above). `main()` sets it once at startup from the parsed `-features` flag, before serving any requests, and it's never mutated afterward. Because the public routes (Home, Projects, About, feed) are always registered regardless of mode, admin mode's nav links to them are real links, not dead ones — unlike the old two-binary arrangement, where `blog-admin` rendered those links without actually serving them.
 
-## Client-side interactivity (Alpine.js / Alpine AJAX)
+## Client-side interactivity
 
-Default is plain server-rendered HTML: standard `<form>` posts, full-page navigations. No JS is added by default.
+Default is plain server-rendered HTML: standard `<form>` posts, full-page navigations. No JS framework.
 
-- **Alpine.js**: only for small, local, ephemeral UI state that doesn't need the server at all — a mobile nav toggle, a client-side character counter on the So What field. Written inline via `x-data` in the templ markup, no build step.
-- **Alpine AJAX**: only when a specific interaction genuinely benefits from a partial-page update (e.g. filtering posts by tag/Project without a full reload) — and only *after* the plain-HTML, full-reload version of that same endpoint already works. Alpine AJAX enhances the existing route/fragment; it never replaces the no-JS path.
-- Vendor both into `ui/static/` (embedded, same as CSS) rather than pulling from a CDN — consistent with self-hosting everything else.
-
-If a feature doesn't need either, don't add either.
+- Reach for the platform first: cross-document view transitions and speculation-rules prefetch make navigation feel like one app (ADR-0011); `popover`, `formaction`/`formtarget`, `<details>` and `:has()` cover most interactions.
+- What still needs script goes in `ui/eigen/eigen.js` (Eigen's components) or `ui/static/js/site.js` (this site), as one delegated listener per behaviour keyed on a `data-*` attribute. The CSP (`script-src 'self'`) blocks inline scripts, inline handlers and `eval`, which also rules out Alpine-style `x-data` attributes and Datastar.
 
 ## Server config & timeouts
 
@@ -382,7 +381,7 @@ Served via `http.FileServerFS(ui.Files)`. No template embedding needed (templ co
 
 **Hot reload (air)**, via `make dev/blog` / `make dev/blog-admin` — one binary, but each mode still gets its own `.air.blog.toml` / `.air.blog-admin.toml`, since air's `full_bin`/`[proxy]` config is per run-configuration (different flags, different port), not per Go package.
 
-- **Installed via `mise`** (`air = "latest"` in `mise.toml`), not `go get -tool` — `go get -tool github.com/air-verse/air@latest` was tried first and rejected: it pulls in the entire Hugo static site generator (SASS/SCSS compilers included) as a transitive dependency, 14 new indirect `go.mod` entries for a tool that never ships in the binary itself. Same class of problem as the golang-migrate/goose CLI bloat documented above — `mise` (already the mechanism for `tailwindcss`) keeps genuinely dev-only tools out of the module graph entirely.
+- **Installed via `mise`** (`air = "latest"` in `mise.toml`), not `go get -tool` — `go get -tool github.com/air-verse/air@latest` was tried first and rejected: it pulls in the entire Hugo static site generator (SASS/SCSS compilers included) as a transitive dependency, 14 new indirect `go.mod` entries for a tool that never ships in the binary itself. Same class of problem as the golang-migrate/goose CLI bloat documented above — `mise` keeps genuinely dev-only tools out of the module graph entirely.
 - Both configs' `[build].cmd` is `make build/blog` — air's own docs explicitly endorse `cmd = "make ..."` — so hot reload goes through the exact same `templ generate` → `css/build` → `go build` chain as a real build, not a separate parallel path that could drift. Only `full_bin` differs between the two configs (`-features=admin` or not).
 - `exclude_regex = ["_templ\\.go$", "_test\\.go$"]` is load-bearing, not cosmetic: `cmd`'s own `templ generate` step rewrites `_templ.go` files on every rebuild, and without excluding them from the watch, that rewrite would immediately retrigger another rebuild — an infinite loop.
 - `full_bin` (e.g. `./bin/blog -addr=:8080`) doesn't pass `-db-dsn` explicitly and doesn't go through the Makefile's own `${BLOG_DB_DSN}` variable interpolation (that's Make-internal, not an OS environment export) — so `.envrc` must already be sourced in the shell before `make dev/blog`, same requirement as running `go run ./cmd/blog` directly without the `-db-dsn` flag.
