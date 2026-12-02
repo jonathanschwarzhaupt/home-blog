@@ -20,6 +20,9 @@ func TestPostView_RendersPost(t *testing.T) {
 	var gotSlug string
 
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			gotSlug = slug
 			return database.Post{
@@ -64,6 +67,9 @@ func TestPostView_RendersPost(t *testing.T) {
 
 func TestPostView_ShowsPublishedDateNextToTags(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{
 				ID:          1,
@@ -99,6 +105,9 @@ func TestPostView_ShowsPublishedDateNextToTags(t *testing.T) {
 
 func TestPostView_ShowsPublishedDateEvenWithNoTags(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{
 				ID:          1,
@@ -134,6 +143,9 @@ func TestPostView_ShowsPublishedDateEvenWithNoTags(t *testing.T) {
 
 func TestPostView_RendersMarkdownBody(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{
 				ID:          1,
@@ -170,6 +182,9 @@ func TestPostView_RendersMarkdownBody(t *testing.T) {
 
 func TestPostView_ShowsEditMenuInAdminMode(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{ID: 1, Title: "Hello World", Slug: "hello-world", Body: "Body", SoWhat: "So what"}, nil
 		},
@@ -196,6 +211,9 @@ func TestPostView_ShowsEditMenuInAdminMode(t *testing.T) {
 
 func TestPostView_HidesEditMenuInPublicMode(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{ID: 1, Title: "Hello World", Slug: "hello-world", Body: "Body", SoWhat: "So what"}, nil
 		},
@@ -218,4 +236,36 @@ func TestPostView_HidesEditMenuInPublicMode(t *testing.T) {
 	}
 
 	assert.False(t, strings.Contains(string(body), "/edit"))
+}
+
+func TestPostView_LinksItsProjects(t *testing.T) {
+	mockDB := &mocks.MockQuerier{
+		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
+			return database.Post{ID: 7, Title: "Hello World", Slug: slug, Body: "Body", SoWhat: "Why"}, nil
+		},
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			assert.Equal(t, postID, int64(7))
+			return []database.Project{{ID: 1, Name: "Homelab", Slug: "homelab"}}, nil
+		},
+	}
+
+	app := newTestPublicApplicationWithDB(mockDB)
+
+	ts := httptest.NewServer(app.routes())
+	defer ts.Close()
+
+	rs, err := http.Get(ts.URL + "/posts/hello-world")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rs.Body.Close()
+
+	body, err := io.ReadAll(rs.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Equal(t, rs.StatusCode, http.StatusOK)
+	assert.StringContains(t, string(body), `href="/projects/homelab"`)
+	assert.StringContains(t, string(body), "Project: Homelab")
 }

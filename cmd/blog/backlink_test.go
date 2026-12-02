@@ -77,6 +77,9 @@ func TestBackLink_PresentOnEveryAdminPage(t *testing.T) {
 
 func TestBackLink_PresentOnPostAndProjectViewForVisitors(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{ID: 1, Title: "A Post", Slug: slug}, nil
 		},
@@ -116,7 +119,7 @@ func TestBackLink_PresentOnPostAndProjectViewForVisitors(t *testing.T) {
 			}
 
 			assert.Equal(t, rs.StatusCode, http.StatusOK)
-			assert.StringContains(t, string(body), `aria-label="Back"`)
+			assert.StringContains(t, string(body), `class="back-link"`)
 			assert.StringContains(t, string(body), tt.wantHref)
 		})
 	}

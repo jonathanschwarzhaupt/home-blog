@@ -1,29 +1,42 @@
 package blog
 
-import (
-	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/card"
-)
+import "github.com/jonathanschwarzhaupt/home-blog/internal/models"
 
-// ProjectCard is the reusable scannable-card treatment for a Project — used
-// on the Projects index, mirroring PostCard's treatment of a Post so both
-// listings feel like the same site rather than bolted-on sections. Unlike
-// PostCard, there's no Content section (a Project has no tags), so Header's
-// bottom padding is always restored, not conditionally.
-templ ProjectCard(project models.Project) {
-	@card.Card() {
-		// Unconditional "pb-6" only holds because Project has no field that
-		// warrants a card.Content section today. If one is ever added (e.g.
-		// tech-stack badges), make this conditional on that field's
-		// presence, the same way PostCard's Header padding is driven by
-		// len(post.Tags) — otherwise the card ends up double-padded.
-		@card.Header(card.HeaderProps{Class: "pb-6"}) {
-			@card.Title() {
-				<a href={ templ.URL("/projects/" + project.Slug) } class="hover:underline">{ project.Name }</a>
-			}
-			@card.Description() {
-				{ project.Description }
-			}
+// projectGrid lays out up to three Projects: the first large, with a piece
+// of the valley as its picture, the next two stacked beside it. With one
+// Project it takes the full width.
+templ projectGrid(projects []models.Project) {
+	<div
+		class="project-grid"
+		if len(projects) == 1 {
+			data-single
 		}
-	}
+	>
+		@projectCard(projects[0], true)
+		if len(projects) > 1 {
+			<div class="project-grid-side">
+				for _, p := range projects[1:min(len(projects), 3)] {
+					@projectCard(p, false)
+				}
+			</div>
+		}
+	</div>
+}
+
+templ projectCard(project models.Project, feature bool) {
+	<a
+		href={ templ.URL("/projects/" + project.Slug) }
+		class="project-card"
+		if feature {
+			data-feature
+		}
+	>
+		if feature {
+			<span class="project-card-art" aria-hidden="true"></span>
+		}
+		<span class="project-card-text">
+			<span class="project-card-name">{ project.Name }</span>
+			<span class="project-card-description">{ project.Description }</span>
+		</span>
+	</a>
 }

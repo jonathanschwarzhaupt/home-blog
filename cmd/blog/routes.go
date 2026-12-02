@@ -13,6 +13,7 @@ func (app *application) routes() http.Handler {
 	mux := http.NewServeMux()
 
 	mux.Handle("GET /static/", http.FileServerFS(ui.Files))
+	mux.Handle("GET /eigen/", http.FileServerFS(ui.Files))
 	mux.HandleFunc("GET /health", app.healthcheck)
 	mux.HandleFunc("GET /{$}", app.home)
 	mux.HandleFunc("GET /posts", app.postsIndex)
@@ -21,6 +22,8 @@ func (app *application) routes() http.Handler {
 	mux.HandleFunc("GET /projects/{slug}", app.projectView)
 	mux.HandleFunc("GET /feed.xml", app.feed)
 	mux.HandleFunc("GET /about", app.about)
+	mux.HandleFunc("GET /experience", app.experience)
+	mux.HandleFunc("GET /work-with-me", app.workWithMe)
 
 	if layout.Features.Admin {
 		dynamic := alice.New(preventCSRF, app.sessionManager.LoadAndSave)

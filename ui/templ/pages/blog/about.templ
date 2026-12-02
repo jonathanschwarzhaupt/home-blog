@@ -1,49 +1,40 @@
 package blog
 
-import (
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/badge"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
-)
+import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 
 templ About(bodyHTML string, skillGroups []SkillGroup) {
-	@layout.Base("About", "") {
-		<article>
-			<h1 class="text-2xl font-semibold tracking-tight">About Me</h1>
-			<img
-				src="/static/images/profile.jpg"
-				alt="Jonathan Schwarzhaupt"
-				width="160"
-				height="160"
-				class="mt-6 h-40 w-40 shrink-0 rounded-full border border-border object-cover"
-			/>
+	@layout.Page("About", "about") {
+		@pageHead("About", aboutLede)
+		<div class="about">
+			<div class="about-aside">
+				<img src="/static/images/jonathan.jpg" alt="Jonathan Schwarzhaupt" width="400" height="480" class="about-photo"/>
+				@factList()
+			</div>
 			<!--
-				bodyHTML is the latest about_revision's body, already rendered from
-				markdown (internal/markdown, called by the handler) — safe to embed
-				as-is via templ.Raw, same reasoning as PostView's body (goldmark's
-				default non-unsafe rendering already drops any raw HTML source).
+				bodyHTML is the latest about_revision's body, already rendered
+				from markdown (internal/markdown, called by the handler), safe to
+				embed as-is via templ.Raw, same reasoning as PostView's body.
 			-->
-			<div class="prose prose-neutral mt-6 max-w-none">@templ.Raw(bodyHTML)</div>
-			if len(skillGroups) > 0 {
-				<h2 class="mt-8 text-lg font-semibold tracking-tight">Technical Skills</h2>
-				<div class="mt-3 flex flex-col gap-3">
+			<div class="eigen-prose post-body">
+				@templ.Raw(bodyHTML)
+			</div>
+		</div>
+		if len(skillGroups) > 0 {
+			<section class="ledger-group" data-first>
+				<h2 class="ledger-group-title">Technical Skills</h2>
+				<div class="skill-groups">
 					for _, group := range skillGroups {
-						@skillGroup(group)
+						<div>
+							<p class="skill-group-name">{ group.Category }</p>
+							<ul class="skill-chips">
+								for _, skill := range group.Skills {
+									<li>{ skill.Name }</li>
+								}
+							</ul>
+						</div>
 					}
 				</div>
-			}
-		</article>
+			</section>
+		}
 	}
-}
-
-templ skillGroup(group SkillGroup) {
-	<div>
-		<p class="text-sm font-medium">{ group.Category }</p>
-		<div class="mt-1.5 flex flex-wrap gap-2">
-			for _, skill := range group.Skills {
-				@badge.Badge(badge.Props{Variant: badge.VariantSecondary}) {
-					{ skill.Name }
-				}
-			}
-		</div>
-	</div>
 }

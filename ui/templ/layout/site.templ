@@ -1,0 +1,119 @@
+package layout
+
+// navItem is one entry in the glass nav. key is what a page passes as
+// current to mark itself: only the current page is emphasized, nothing is
+// highlighted otherwise (no CTA button), by design.
+type navItem struct {
+	key   string
+	href  string
+	label string
+}
+
+var navItems = []navItem{
+	{key: "notes", href: "/posts", label: "Notes"},
+	{key: "projects", href: "/projects", label: "Projects"},
+	{key: "experience", href: "/experience", label: "Experience"},
+	{key: "about", href: "/about", label: "About"},
+	{key: "work", href: "/work-with-me", label: "Work with me"},
+}
+
+// Contact links, shared by the footer, the me card and the contact card.
+const (
+	EmailAddress = "jonathan.schwarzhaupt@gmail.com"
+	LinkedInURL  = "https://linkedin.com/in/jonathanschwarzhaupt"
+	GitHubURL    = "https://github.com/jonathanschwarzhaupt"
+)
+
+// Shell is the reader-facing document: Eigen UI plus the site's own
+// stylesheet, the floating nav, and whatever the page puts in it. Home
+// uses it directly (full-bleed scene, its own closing footer); every other
+// page goes through Page. Admin pages still use Base (Tailwind/templui)
+// until they move over too.
+templ Shell(title, current string) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+			<title>{ title }</title>
+			<link rel="preload" href="/static/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin/>
+			<link rel="stylesheet" href="/eigen/eigen.css"/>
+			<link rel="stylesheet" href="/static/css/site.css"/>
+			<script src="/eigen/eigen.js" defer></script>
+			<link rel="icon" type="image/png" href="/static/favicon.png"/>
+			<link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed.xml"/>
+			if !Features.Admin {
+				<script defer src="https://cloud.umami.is/script.js" data-website-id="709afd39-39d8-438d-bbc7-a094daad561d"></script>
+			}
+		</head>
+		<body>
+			@siteNav(current)
+			{ children... }
+		</body>
+	</html>
+}
+
+// Page is every page but Home: a strip of the valley under the nav, the
+// page's content in the shared column, and the plain footer.
+templ Page(title, current string) {
+	@Shell(title, current) {
+		<div class="site-banner" aria-hidden="true"></div>
+		<main class="site-main">
+			{ children... }
+		</main>
+		@SiteFooter(false)
+	}
+}
+
+templ siteNav(current string) {
+	<nav class="site-nav" aria-label="Main">
+		<a href="/" class="site-nav-mark" aria-label="Home" title="Home">
+			<img src="/static/images/beaver.png" alt="" width="36" height="36"/>
+		</a>
+		<div class="site-nav-links">
+			@navLinks(current)
+		</div>
+		<button type="button" class="site-nav-menu" popovertarget="site-menu">Menu</button>
+		<div id="site-menu" class="site-menu" popover>
+			@navLinks(current)
+		</div>
+	</nav>
+}
+
+templ navLinks(current string) {
+	for _, item := range navItems {
+		<a
+			href={ templ.URL(item.href) }
+			if item.key == current {
+				aria-current="page"
+			}
+		>{ item.label }</a>
+	}
+	if Features.Admin {
+		<a href="/admin">Admin</a>
+	}
+}
+
+// SiteFooter is the copyright line and contact links. glass sits it on the
+// landscape that closes Home; elsewhere it is a plain rule.
+templ SiteFooter(glass bool) {
+	<footer
+		class="site-footer"
+		if glass {
+			data-glass
+		}
+	>
+		<div class="site-footer-owner">
+			if !glass {
+				<img src="/static/images/beaver.png" alt="" width="24" height="24"/>
+			}
+			<span>© { copyrightYear() } Jonathan Schwarzhaupt · Munich</span>
+		</div>
+		<div class="site-footer-links">
+			<a href={ templ.SafeURL("mailto:" + EmailAddress) }>Email</a>
+			<a href={ templ.SafeURL(LinkedInURL) } target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a href={ templ.SafeURL(GitHubURL) } target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="/feed.xml">RSS</a>
+		</div>
+	</footer>
+}

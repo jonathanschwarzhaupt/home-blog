@@ -57,9 +57,17 @@ func (rl *rateLimiter) startCleanup(interval, maxAge time.Duration) {
 	}()
 }
 
+// isAsset reports whether a request is for an embedded file (/static/ or
+// /eigen/). Those cost nothing to serve, and one page load pulls in dozens
+// of them (Eigen UI's eigen.css @imports one file per component), so they
+// are never rate limited: the limiter is for pages, which hit the database.
+func isAsset(r *http.Request) bool {
+	return strings.HasPrefix(r.URL.Path, "/static/") || strings.HasPrefix(r.URL.Path, "/eigen/")
+}
+
 func (rl *rateLimiter) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !rl.enabled {
+		if !rl.enabled || isAsset(r) {
 			next.ServeHTTP(w, r)
 			return
 		}

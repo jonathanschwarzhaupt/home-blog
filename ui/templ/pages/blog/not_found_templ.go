@@ -8,9 +8,7 @@ package blog
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import (
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
-)
+import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 
 func NotFound() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
@@ -45,13 +43,13 @@ func NotFound() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"py-12 text-center\"><h1 class=\"text-2xl font-semibold tracking-tight\">Page not found</h1><p class=\"mt-2 text-muted-foreground\">There's nothing here</p><p class=\"mt-2 text-muted-foreground\">The link might be old, the page never existed, or the beaver chew through the cable.</p><div class=\"mt-6\"><a href=\"/\" class=\"text-primary hover:underline\">Back to Home</a></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"not-found\"><h1>Page not found</h1><p>The link might be old, the page never existed, or the beaver chewed through the cable.</p><a href=\"/\" class=\"chip\">Back to Home</a></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Base("Not Found", "").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page("Not Found", "").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
