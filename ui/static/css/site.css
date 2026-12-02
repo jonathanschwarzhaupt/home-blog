@@ -157,6 +157,11 @@ body {
 
 .hero-scene,
 .site-banner { view-transition-name: scene; }
+/* The card gets its own layer so it stays above the valley while the
+   valley grows into Home's window, instead of appearing after it. */
+.me-card { view-transition-name: me-card; }
+::view-transition-new(me-card) { animation: 260ms var(--ease-out) 120ms both page-in; }
+::view-transition-old(me-card) { animation: 140ms ease-out both page-out; }
 
 ::view-transition-group(scene) {
   animation-duration: 420ms;
@@ -1298,7 +1303,9 @@ body {
 
 @media (max-width: 47.99rem) {
   .site-main { gap: 40px; padding-bottom: 80px; }
-  .site-banner { height: 150px; }
+  /* Smaller and lower, so the strip shows the hills, not just sky. */
+  .site-banner { height: 150px; background-size: 900px auto; background-position: 14% 56%; }
+  .site-banner::after { height: 72px; }
 
   .page-head { flex-direction: column; align-items: flex-start; }
   .page-head p { font-size: 17px; line-height: 26px; }
