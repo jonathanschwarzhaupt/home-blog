@@ -1,0 +1,69 @@
+package blog
+
+import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
+
+// Experience is the "Ledger": one row per role, the work inside it with
+// its stack and the number that moved, then education and skills.
+templ Experience(skillGroups []SkillGroup) {
+	@layout.Page("Experience", "From running infrastructure to owning data: every role, with the work that mattered.", "experience") {
+		@pageHead("Experience", "Ten years from servers to data. Every role, and the work inside it that changed how the company worked.")
+		<div class="ledger">
+			for i, r := range roles {
+				<section
+					class="ledger-row"
+					if i == 0 {
+						data-first
+					}
+				>
+					<div class="ledger-role">
+						<p
+							class="ledger-period"
+							if r.current {
+								data-current
+							}
+						>{ r.period }</p>
+						<h2>{ r.title }</h2>
+						<p class="ledger-company">{ r.companyLine() }</p>
+					</div>
+					<ul class="ledger-highlights">
+						for _, h := range r.highlights {
+							<li>
+								<div class="ledger-highlight-text">
+									<p class="ledger-highlight-name">{ h.name }</p>
+									<p>{ h.detail }</p>
+								</div>
+								<p class="ledger-stack">{ h.stack }</p>
+								<p class="ledger-outcome">{ h.outcome }</p>
+							</li>
+						}
+					</ul>
+				</section>
+			}
+			<section class="ledger-row">
+				<div class="ledger-role">
+					<p class="ledger-period" data-plain>{ education.period }</p>
+					<h2>Education</h2>
+				</div>
+				<div class="ledger-highlight-text">
+					<p class="ledger-highlight-name">{ education.degree }</p>
+					<p>{ education.detail }</p>
+				</div>
+			</section>
+			if len(skillGroups) > 0 {
+				<section class="ledger-row">
+					<div class="ledger-role">
+						<h2>Skills</h2>
+					</div>
+					<dl class="ledger-skills">
+						for _, group := range skillGroups {
+							<div>
+								<dt>{ group.Category }</dt>
+								<dd>{ skillNames(group) }</dd>
+							</div>
+						}
+					</dl>
+				</section>
+			}
+		</div>
+	}
+}

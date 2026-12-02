@@ -122,6 +122,9 @@ func TestPostsIndex_NoPosts(t *testing.T) {
 
 func TestPostsIndex_SinglePostSlugStillWorks(t *testing.T) {
 	mockDB := &mocks.MockQuerier{
+		GetProjectsForPostFunc: func(ctx context.Context, postID int64) ([]database.Project, error) {
+			return nil, nil
+		},
 		GetPostFunc: func(ctx context.Context, slug string) (database.Post, error) {
 			return database.Post{ID: 1, Title: "A Post", Slug: slug}, nil
 		},

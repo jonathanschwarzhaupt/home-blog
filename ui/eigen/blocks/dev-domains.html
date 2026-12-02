@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domains</title>
+  <meta name="description" content="A domains page in plain HTML and CSS. Each domain with its uptime, DNS status and a form to add one. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-back">
+          <a href="#app" class="eigen-back">my-app</a>
+        </div>
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">Domains</h1>
+        </div>
+      </header>
+      <!-- List -->
+      <section class="eigen-card">
+        <div class="eigen-list">
+          <a href="#metrics" class="eigen-item">
+            <div class="eigen-item-text">
+              <div class="eigen-item-name">my-app.example.com</div>
+              <div class="eigen-item-note">99.98% · 182 ms</div>
+            </div>
+            <span class="eigen-chip" data-state="live">
+              <i class="eigen-dot" data-state="live"></i>
+              <span>Up</span>
+            </span>
+            <i class="eigen-chevron"></i>
+          </a>
+          <a href="#metrics" class="eigen-item">
+            <div class="eigen-item-text">
+              <div class="eigen-item-name">www.example.com</div>
+              <div class="eigen-item-note">Waiting for its DNS record</div>
+            </div>
+            <span class="eigen-chip" data-state="waiting">
+              <i class="eigen-dot" data-state="waiting"></i>
+              <span>Waiting</span>
+            </span>
+            <i class="eigen-chevron"></i>
+          </a>
+        </div>
+      </section>
+      <!-- Uptime, 30 days -->
+      <section class="eigen-card">
+        <div class="eigen-row" data-between>
+          <h2 class="eigen-heading">Uptime, 30 days</h2>
+          <span class="eigen-text eigen-muted eigen-digits">99.8%</span>
+        </div>
+        <div class="eigen-history" role="img" aria-label="30 days, one with an outage" >
+          <i data-tip="Oct 10 · 100%"></i>
+          <i data-tip="Oct 11 · 100%"></i>
+          <i data-tip="Oct 12 · 100%"></i>
+          <i data-tip="Oct 13 · 100%"></i>
+          <i data-tip="Oct 14 · 100%"></i>
+          <i data-tip="Oct 15 · 100%"></i>
+          <i data-tip="Oct 16 · 100%"></i>
+          <i data-tip="Oct 17 · 100%"></i>
+          <i data-tip="Oct 18 · 100%"></i>
+          <i data-tip="Oct 19 · 100%"></i>
+          <i data-tip="Oct 20 · 100%"></i>
+          <i data-tip="Oct 21 · 100%"></i>
+          <i data-tip="Oct 22 · 100%"></i>
+          <i data-tip="Oct 23 · 100%"></i>
+          <i data-tip="Oct 24 · 100%"></i>
+          <i data-tip="Oct 25 · 100%"></i>
+          <i data-tip="Oct 26 · 100%"></i>
+          <i data-tip="Oct 27 · 100%"></i>
+          <i data-tip="Oct 28 · 100%"></i>
+          <i data-tip="Oct 29 · 100%"></i>
+          <i data-tip="Oct 30 · 100%"></i>
+          <i data-state="failed" data-tip="Oct 31 · down 48m"></i>
+          <i data-tip="Nov 1 · 100%"></i>
+          <i data-tip="Nov 2 · 100%"></i>
+          <i data-tip="Nov 3 · 100%"></i>
+          <i data-tip="Nov 4 · 100%"></i>
+          <i data-tip="Nov 5 · 100%"></i>
+          <i data-tip="Nov 6 · 100%"></i>
+          <i data-tip="Nov 7 · 100%"></i>
+          <i data-tip="Nov 8 · 100%"></i>
+        </div>
+      </section>
+      <!-- Add a domain -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Add a domain</h2>
+        </div>
+        <form class="eigen-card">
+          <div class="eigen-field">
+            <label for="add-domain">Domain</label>
+            <div class="eigen-row" data-gap="2" data-phone="stack">
+              <input id="add-domain" class="eigen-input" placeholder="my-app.example.com">
+              <button type="button" class="eigen-button" data-kind="primary">Add</button>
+            </div>
+          </div>
+          <div class="eigen-field">
+            <label for="bad-domain">Another one</label>
+            <input id="bad-domain" class="eigen-input" value="example" aria-invalid="true">
+            <p class="eigen-hint" data-invalid>Not a domain.</p>
+          </div>
+        </form>
+      </div>
+      <!-- List -->
+      <section class="eigen-card">
+        <div class="eigen-list">
+          <div class="eigen-item" data-control>
+            <label for="instant" class="eigen-item-text">
+              <span class="eigen-item-name">Instant HTTPS address</span>
+              <span class="eigen-item-note">my-app.203-0-113-9.nip.io</span>
+            </label>
+            <span class="eigen-switch">
+              <input id="instant" type="checkbox" role="switch" autocomplete="off" checked>
+              <span></span>
+            </span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

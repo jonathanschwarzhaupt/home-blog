@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs</title>
+  <meta name="description" content="A docs page in plain HTML and CSS. Pages on the side, text and code in the middle. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <div class="eigen-grid" data-cols="1-2">
+        <div class="eigen-section">
+          <div class="eigen-section-head">
+            <h2>Get started</h2>
+          </div>
+          <section class="eigen-card">
+            <div class="eigen-list">
+              <a href="#docs" class="eigen-item" aria-current="page">
+                <div class="eigen-item-text">
+                  <div class="eigen-item-name">Install</div>
+                </div>
+              </a>
+              <a href="#docs" class="eigen-item">
+                <div class="eigen-item-text">
+                  <div class="eigen-item-name">First deploy</div>
+                </div>
+              </a>
+              <a href="#docs" class="eigen-item">
+                <div class="eigen-item-text">
+                  <div class="eigen-item-name">Domains</div>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+        <article class="eigen-prose">
+          <h1>Install</h1>
+          <p>One command on your server, and you are done.</p>
+          <pre><code>curl -fsSL https://example.com/install | sh</code></pre>
+          <h2>What it does</h2>
+          <ul>
+            <li>Adds one binary</li>
+            <li>Starts one service</li>
+            <li>Changes nothing else</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

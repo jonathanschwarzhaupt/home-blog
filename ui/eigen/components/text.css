@@ -1,0 +1,99 @@
+@layer eigen-components {
+  /* Text: five sizes and a few ways to say more. */
+  .eigen-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-title);
+    letter-spacing: var(--tracking-title);
+    text-wrap: balance;
+  }
+  .eigen-number {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-title);
+    letter-spacing: var(--tracking-title);
+    font-variant-numeric: tabular-nums;
+  }
+  .eigen-heading {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+  }
+  .eigen-text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .eigen-small {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .eigen-muted { color: var(--muted-foreground); }
+  .eigen-strong { font-weight: 500; }
+  .eigen-mono { font-family: var(--font-mono); }
+  .eigen-digits { font-variant-numeric: tabular-nums; }
+  .eigen-center { text-align: center; text-wrap: balance; }
+  /* The sizes of a landing page: its one promise, a statement per section,
+     a sentence that leads to the rest, and a sign-off word as big as the page. */
+  .eigen-display {
+    font-family: var(--font-heading);
+    font-size: 12vw;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+  .eigen-statement {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: var(--weight-title);
+    line-height: 2.5rem;
+    letter-spacing: var(--tracking-title);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .eigen-lead {
+    max-width: var(--measure, 76ch);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+  .eigen-huge { font-size: clamp(4rem, 13vw, 8rem); line-height: 1; }
+  @media (min-width: 40rem) {
+    .eigen-display { font-size: clamp(3rem, 5.4vw, 5.75rem); letter-spacing: -0.05em; }
+    .eigen-statement { font-size: 3rem; line-height: 1; }
+    .eigen-lead[data-large] { font-size: 1.25rem; }
+  }
+  /* The plain text color inside a quiet line, and the colors of a state. */
+  .eigen-foreground { color: var(--foreground); }
+  .eigen-live { color: var(--live-text); }
+  .eigen-running { color: var(--running); }
+  .eigen-failed { color: var(--failed-text); }
+  /* Long words break instead of pushing the box wider. */
+  .eigen-break { overflow-wrap: anywhere; }
+  .eigen-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .eigen-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* A link in a line of text. */
+  .eigen-link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 2px;
+  }
+  .eigen-link:hover { color: var(--foreground); }
+  /* A link that is a name: the underline comes with the pointer. */
+  .eigen-link[data-quiet]:not(:hover) { text-decoration: none; }
+}

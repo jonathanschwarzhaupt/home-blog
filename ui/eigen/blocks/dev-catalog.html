@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog</title>
+  <meta name="description" content="An app catalog in plain HTML and CSS. Apps with their logo and one line, to install in one click. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-back">
+          <a href="#apps" class="eigen-back">Apps</a>
+        </div>
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">Catalog</h1>
+        </div>
+      </header>
+      <!-- Search -->
+      <input class="eigen-input" type="search" placeholder="Find an app to install" aria-label="Find an app to install">
+      <!-- Cards -->
+      <div class="eigen-grid">
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#catalog" class="eigen-item">
+              <span data-lead class="eigen-logo">P</span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Plausible</div>
+                <div class="eigen-item-note">Web analytics</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#catalog" class="eigen-item">
+              <span data-lead class="eigen-logo">G</span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Ghost</div>
+                <div class="eigen-item-note">Publishing</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#catalog" class="eigen-item">
+              <span data-lead class="eigen-logo">N</span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">n8n</div>
+                <div class="eigen-item-note">Workflows</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+          </div>
+        </section>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#catalog" class="eigen-item">
+              <span data-lead class="eigen-logo">M</span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Metabase</div>
+                <div class="eigen-item-note">Charts from your data</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#catalog" class="eigen-item">
+              <span data-lead class="eigen-logo">U</span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Umami</div>
+                <div class="eigen-item-note">Web analytics</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#catalog" class="eigen-item">
+              <span data-lead class="eigen-logo">V</span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Vaultwarden</div>
+                <div class="eigen-item-note">Passwords</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

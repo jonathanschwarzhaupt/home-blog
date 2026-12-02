@@ -1,0 +1,61 @@
+/* The icons, drawn on one 24 grid. Each is a mask, so it takes the color of
+   the text around it. Generated once from the templ icons. */
+
+@layer eigen-components {
+  .eigen-icon {
+    display: inline-block;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: currentColor;
+    -webkit-mask: var(--i) center / contain no-repeat;
+    mask: var(--i) center / contain no-repeat;
+  }
+  .eigen-icon[data-size="s"] {
+    width: 1rem;
+    height: 1rem;
+  }
+  .eigen-icon-activity { --i: url("icons/activity.svg"); }
+  .eigen-icon-app { --i: url("icons/app.svg"); }
+  .eigen-icon-apps { --i: url("icons/apps.svg"); }
+  .eigen-icon-bell { --i: url("icons/bell.svg"); }
+  .eigen-icon-book { --i: url("icons/book.svg"); }
+  .eigen-icon-bucket { --i: url("icons/bucket.svg"); }
+  .eigen-icon-catalog { --i: url("icons/catalog.svg"); }
+  .eigen-icon-check { --i: url("icons/check.svg"); }
+  .eigen-icon-chevron-down { --i: url("icons/chevron-down.svg"); }
+  .eigen-icon-chevron-left { --i: url("icons/chevron-left.svg"); }
+  .eigen-icon-chevron-right { --i: url("icons/chevron-right.svg"); }
+  .eigen-icon-copy { --i: url("icons/copy.svg"); }
+  .eigen-icon-card { --i: url("icons/card.svg"); }
+  .eigen-icon-database { --i: url("icons/database.svg"); }
+  .eigen-icon-deploy { --i: url("icons/deploy.svg"); }
+  .eigen-icon-disk { --i: url("icons/disk.svg"); }
+  .eigen-icon-external { --i: url("icons/external.svg"); }
+  .eigen-icon-failed { --i: url("icons/failed.svg"); }
+  .eigen-icon-gauge { --i: url("icons/gauge.svg"); }
+  .eigen-icon-folder { --i: url("icons/folder.svg"); }
+  .eigen-icon-globe { --i: url("icons/globe.svg"); }
+  .eigen-icon-key { --i: url("icons/key.svg"); }
+  .eigen-icon-logs { --i: url("icons/logs.svg"); }
+  .eigen-icon-package { --i: url("icons/package.svg"); }
+  .eigen-icon-play { --i: url("icons/play.svg"); }
+  .eigen-icon-plus { --i: url("icons/plus.svg"); }
+  .eigen-icon-restart { --i: url("icons/restart.svg"); }
+  .eigen-icon-search { --i: url("icons/search.svg"); }
+  .eigen-icon-server { --i: url("icons/server.svg"); }
+  .eigen-icon-server-off { --i: url("icons/server-off.svg"); }
+  .eigen-icon-settings { --i: url("icons/settings.svg"); }
+  .eigen-icon-shield { --i: url("icons/shield.svg"); }
+  .eigen-icon-shield-off { --i: url("icons/shield-off.svg"); }
+  .eigen-icon-stop { --i: url("icons/stop.svg"); }
+  .eigen-icon-theme { --i: url("icons/theme.svg"); }
+  .eigen-icon-trash { --i: url("icons/trash.svg"); }
+  .eigen-icon-undo { --i: url("icons/undo.svg"); }
+  .eigen-icon-user { --i: url("icons/user.svg"); }
+  .eigen-icon-users { --i: url("icons/users.svg"); }
+  .eigen-icon-x { --i: url("icons/x.svg"); }
+  .eigen-icon-x-logo { --i: url("icons/x-logo.svg"); }
+  .eigen-icon-git-hub { --i: url("icons/git-hub.svg"); }
+  .eigen-icon-google { --i: url("icons/google.svg"); }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App settings</title>
+  <meta name="description" content="App settings in plain HTML and CSS. Name, repository, deploy on push and environment variables. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-back">
+          <a href="#app" class="eigen-back">my-app</a>
+        </div>
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">Settings</h1>
+          <div class="eigen-header-actions">
+            <span class="eigen-text eigen-muted">2 changes waiting</span>
+            <button type="button" class="eigen-button" data-kind="primary">Restart</button>
+          </div>
+        </div>
+      </header>
+      <!-- App -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>App</h2>
+        </div>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#app-settings" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Name</div>
+              </div>
+              <span class="eigen-item-value">my-app</span>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#app-settings" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Repository</div>
+              </div>
+              <span class="eigen-item-value">acme/my-app</span>
+              <i class="eigen-chevron"></i>
+            </a>
+            <div class="eigen-item" data-control>
+              <label for="pin" class="eigen-item-text">
+                <span class="eigen-item-name">Pin to the top</span>
+              </label>
+              <span class="eigen-switch">
+                <input id="pin" type="checkbox" role="switch" autocomplete="off" checked>
+                <span></span>
+              </span>
+            </div>
+            <div class="eigen-item" data-control>
+              <label for="auto" class="eigen-item-text">
+                <span class="eigen-item-name">Deploy on push</span>
+                <span class="eigen-item-note">main</span>
+              </label>
+              <span class="eigen-switch">
+                <input id="auto" type="checkbox" role="switch" autocomplete="off">
+                <span></span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- Environment -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Environment</h2>
+          <div class="eigen-choice" role="radiogroup" aria-label="Edit as" data-size="s">
+            <label><input type="radio" name="env" checked>Text</label>
+            <label><input type="radio" name="env">Fields</label>
+          </div>
+        </div>
+        <form class="eigen-card">
+          <textarea class="eigen-textarea" aria-label="Environment" spellcheck="false">PORT=8080
+  LOG_LEVEL=info
+  DATABASE_URL=postgres://postgres-db:5432/app</textarea>
+          <div class="eigen-row" data-end>
+            <button type="button" class="eigen-button" data-kind="primary" onclick="this.dataset.done='';setTimeout(()=>delete this.dataset.done,1600)">
+              <span>Save</span>
+            </button>
+          </div>
+        </form>
+      </div>
+      <!-- List -->
+      <section class="eigen-card">
+        <div class="eigen-list">
+          <button type="button" class="eigen-item" data-danger data-confirm="Stop my-app? It goes offline until you start it.">
+            <span class="eigen-strong">Stop</span>
+          </button>
+          <button type="button" class="eigen-item" data-danger data-confirm="Remove my-app? Its data goes too. This cannot be undone." data-confirm-name="my-app">
+            <span class="eigen-strong">Remove</span>
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

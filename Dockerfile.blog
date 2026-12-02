@@ -12,9 +12,9 @@ RUN go mod download
 # .git must be present in the build context (see .dockerignore — it is
 # deliberately not excluded) so Go's own VCS build-info stamping populates
 # internal/vcs.Version() correctly; no ldflags-based version injection.
-# ui/static/css/main.css, fonts, and images are already committed (compiled
-# ahead of time, not at container-build time), so no Tailwind CLI or templ
-# generate step is needed here — go build alone is sufficient.
+# The CSS, fonts, images and generated _templ.go files are all committed,
+# so no CSS build or templ generate step is needed here — go build alone
+# is sufficient.
 COPY . .
 
 ARG TARGETOS

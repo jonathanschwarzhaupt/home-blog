@@ -1,0 +1,43 @@
+@layer eigen-components {
+  /* Code to read and copy. */
+  .eigen-code {
+    /* On this box, quiet text and hovers follow its own text color. */
+    --foreground: var(--terminal-foreground);
+    --muted-foreground: color-mix(in oklab, var(--terminal-foreground) 65%, transparent);
+    position: relative;
+    min-width: 0;
+    --copy-outer: var(--radius-lg);
+    --copy-gap: max(var(--scroll-edge), var(--space-1));
+    /* Always a box, also on a card of the same color. */
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--terminal);
+    color: var(--terminal-foreground);
+  }
+  .eigen-code > pre {
+    max-height: 28rem;
+    padding: calc(var(--space-4) - var(--scroll-edge)) calc(var(--space-5) - var(--scroll-edge));
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+    font-variant-ligatures: none;
+    white-space: pre;
+    tab-size: 2;
+  }
+  .eigen-code[data-wrap] > pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .eigen-code > .eigen-copy {
+    position: absolute;
+    /* Off the corner also when the theme has no radius. */
+    top: var(--copy-gap);
+    right: var(--copy-gap);
+    background: var(--terminal);
+  }
+  .eigen-code > .eigen-copy:hover { background: color-mix(in oklab, var(--foreground) 12%, var(--terminal)); }
+  /* Code a highlighter marked. Chroma, Pygments and Rouge write these names. */
+  .eigen-code :is(.k, .kc, .kd, .kn, .kp, .kr, .kt) { color: var(--code-keyword); }
+  .eigen-code :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx) { color: var(--code-string); }
+  .eigen-code :is(.c, .c1, .ch, .cm, .cp, .cs) { color: var(--code-comment); }
+  .eigen-code :is(.nf, .fm, .nb) { color: var(--code-function); }
+  .eigen-code :is(.m, .mb, .mf, .mh, .mi, .mo) { color: var(--code-number); }
+}

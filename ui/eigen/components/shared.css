@@ -1,0 +1,25 @@
+@layer eigen-components {
+  /* Whatever scrolls at the edge of a round box. A scrollbar sits inside the
+     border, so a see-through border keeps it and its corner in the curve. */
+  .eigen-textarea,
+  .eigen-code > pre,
+  .eigen-select > [popover],
+  .eigen-menu,
+  .eigen-palette-list {
+    border: var(--scroll-edge) solid transparent;
+  }
+
+  /* The focus ring of everything you can press. */
+  .eigen-button:focus-visible,
+  .eigen-input:focus-visible,
+  .eigen-textarea:focus-visible,
+  .eigen-switch > input:focus-visible,
+  .eigen-check > input:focus-visible,
+  .eigen-radio > input:focus-visible,
+  .eigen-tab:focus-visible,
+  .eigen-back:focus-visible,
+  .eigen-copy:focus-visible,
+  .eigen-choice > label:has(:focus-visible) {
+    box-shadow: var(--focus);
+  }
+}

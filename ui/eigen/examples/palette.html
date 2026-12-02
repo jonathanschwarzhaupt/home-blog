@@ -1,0 +1,20 @@
+<div class="eigen-card">
+  <div class="eigen-row" data-wrap data-gap="3">
+    <button type="button" class="eigen-button" data-open-palette>Open the palette</button>
+    <span class="eigen-text eigen-muted">Or press ⌘K, ctrl+K or /.</span>
+  </div>
+</div>
+<dialog id="eigen-palette" class="eigen-palette" aria-label="Search">
+  <div class="eigen-palette-box">
+    <div class="eigen-input-icon">
+      <label for="eigen-search" class="eigen-sr-only">Search or run a command</label>
+      <i class="eigen-icon eigen-icon-search"></i>
+      <input id="eigen-search" class="eigen-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search, or type: deploy my-app">
+    </div>
+    <div class="eigen-palette-list" role="radiogroup" aria-label="Results" id="eigen-results">
+      <div class="eigen-palette-group" role="presentation">Apps</div>
+      <a href="#" role="option" aria-selected="true" class="eigen-option">my-app</a>
+      <a href="#" role="option" aria-selected="false" class="eigen-option">blog</a>
+    </div>
+  </div>
+</dialog>

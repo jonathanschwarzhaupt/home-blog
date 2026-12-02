@@ -13,6 +13,7 @@ func (app *application) routes() http.Handler {
 	mux := http.NewServeMux()
 
 	mux.Handle("GET /static/", http.FileServerFS(ui.Files))
+	mux.Handle("GET /eigen/", http.FileServerFS(ui.Files))
 	mux.HandleFunc("GET /health", app.healthcheck)
 	mux.HandleFunc("GET /{$}", app.home)
 	mux.HandleFunc("GET /posts", app.postsIndex)
@@ -21,6 +22,8 @@ func (app *application) routes() http.Handler {
 	mux.HandleFunc("GET /projects/{slug}", app.projectView)
 	mux.HandleFunc("GET /feed.xml", app.feed)
 	mux.HandleFunc("GET /about", app.about)
+	mux.HandleFunc("GET /experience", app.experience)
+	mux.HandleFunc("GET /work-with-me", app.workWithMe)
 
 	if layout.Features.Admin {
 		dynamic := alice.New(preventCSRF, app.sessionManager.LoadAndSave)
@@ -36,6 +39,7 @@ func (app *application) routes() http.Handler {
 		mux.Handle("POST /projects/{slug}/edit", dynamic.ThenFunc(app.projectUpdate))
 		mux.Handle("POST /projects/{slug}/delete", dynamic.ThenFunc(app.projectDelete))
 		mux.Handle("GET /admin", dynamic.ThenFunc(app.adminDashboard))
+		mux.Handle("POST /admin/preview", dynamic.ThenFunc(app.postPreview))
 		mux.Handle("GET /admin/featured", dynamic.ThenFunc(app.manageFeatured))
 		mux.Handle("POST /admin/featured", dynamic.ThenFunc(app.manageFeaturedPost))
 		mux.Handle("GET /admin/order", dynamic.ThenFunc(app.manageOrder))
