@@ -118,7 +118,9 @@ func TestProjectView_ShowsAdminMenuWhenEnabled(t *testing.T) {
 	// The delete confirm names the actual post count (2 here) — it must not
 	// be a generic "are you sure" that leaves the not-deleting-posts
 	// guarantee implicit.
-	assert.StringContains(t, html, "(event,2)")
+	// It is a data-confirm attribute (handled by site.js) because the CSP
+	// blocks inline handlers.
+	assert.StringContains(t, html, `data-confirm="Delete this project? Its 2 posts will not be deleted`)
 }
 
 func TestProjectView_HidesAdminMenuWhenDisabled(t *testing.T) {

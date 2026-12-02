@@ -207,6 +207,9 @@ func TestPostView_ShowsEditMenuInAdminMode(t *testing.T) {
 	}
 
 	assert.StringContains(t, string(body), `href="/posts/hello-world/edit"`)
+	// Delete asks first via data-confirm (site.js); the CSP blocks onsubmit.
+	assert.StringContains(t, string(body), `data-confirm="Delete this post?`)
+	assert.StringContains(t, string(body), `src="/static/js/site.js"`)
 }
 
 func TestPostView_HidesEditMenuInPublicMode(t *testing.T) {

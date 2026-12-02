@@ -58,7 +58,7 @@ templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
 templ postAdminActions(slug string) {
 	<div class="admin-actions">
 		<a href={ templ.URL("/posts/" + slug + "/edit") } class="eigen-button">Edit</a>
-		<form method="POST" action={ templ.SafeURL("/posts/" + slug + "/delete") } onsubmit="return confirm('Delete this post? This cannot be undone.')">
+		<form method="POST" action={ templ.SafeURL("/posts/" + slug + "/delete") } data-confirm="Delete this post? This cannot be undone.">
 			<button type="submit" class="eigen-button" data-kind="danger">Delete</button>
 		</form>
 	</div>

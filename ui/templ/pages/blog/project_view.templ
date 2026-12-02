@@ -1,6 +1,8 @@
 package blog
 
 import (
+	"fmt"
+
 	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
@@ -29,21 +31,18 @@ templ ProjectView(project models.Project, posts []models.Post) {
 	}
 }
 
-// projectDeleteConfirm is a plain confirm(), but since deleting a project
+// projectDeleteMessage is the confirm text for Delete. Deleting a project
 // unlinks its posts rather than deleting them (post_projects cascades,
-// posts itself has no FK to projects), the message says so and names the
-// actual count, which needs a parameterized templ script.
-script projectDeleteConfirm(event templ.JSExpression, postCount int) {
-	if (!confirm("Delete this project? Its " + postCount + " posts will not be deleted, just unlinked. This cannot be undone.")) {
-		event.preventDefault();
-	}
+// posts itself has no FK to projects), so it says so and names the count.
+func projectDeleteMessage(postCount int) string {
+	return fmt.Sprintf("Delete this project? Its %d posts will not be deleted, just unlinked. This cannot be undone.", postCount)
 }
 
 // projectAdminActions are Edit and Delete, shown in admin mode only.
 templ projectAdminActions(slug string, postCount int) {
 	<div class="admin-actions">
 		<a href={ templ.URL("/projects/" + slug + "/edit") } class="eigen-button">Edit</a>
-		<form method="POST" action={ templ.SafeURL("/projects/" + slug + "/delete") } onsubmit={ projectDeleteConfirm(templ.JSExpression("event"), postCount) }>
+		<form method="POST" action={ templ.SafeURL("/projects/" + slug + "/delete") } data-confirm={ projectDeleteMessage(postCount) }>
 			<button type="submit" class="eigen-button" data-kind="danger">Delete</button>
 		</form>
 	</div>
