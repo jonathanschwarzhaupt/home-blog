@@ -246,7 +246,7 @@ func orderRow(project models.Project, value, fieldErr string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"eigen-input\" data-num style=\"width: 112px\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"eigen-input\" data-num")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

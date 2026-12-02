@@ -42,6 +42,6 @@ templ orderRow(project models.Project, value, fieldErr string) {
 				<small class="field-error">{ fieldErr }</small>
 			}
 		</label>
-		<input id={ OrderKeyFieldName(project.ID) } name={ OrderKeyFieldName(project.ID) } type="number" step="any" value={ value } class="eigen-input" data-num style="width: 112px" { invalid(fieldErr)... }/>
+		<input id={ OrderKeyFieldName(project.ID) } name={ OrderKeyFieldName(project.ID) } type="number" step="any" value={ value } class="eigen-input" data-num { invalid(fieldErr)... }/>
 	</li>
 }

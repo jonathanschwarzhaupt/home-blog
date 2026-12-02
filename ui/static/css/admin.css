@@ -400,3 +400,10 @@
 
 fieldset.field { margin: 0; padding: 0; border: 0; }
 fieldset.field > legend { margin-bottom: 8px; padding: 0; }
+
+/* A number at the end of a row (Project order). Sized here: the CSP
+   blocks style="" attributes. */
+.admin-row > .eigen-input[data-num] {
+  flex: none;
+  width: 7rem;
+}
