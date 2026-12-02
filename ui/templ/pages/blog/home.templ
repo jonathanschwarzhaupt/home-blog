@@ -9,48 +9,50 @@ import (
 // me floating on it, then teasers for Projects, Experience and Notes, and a
 // Work with me card on the landscape that closes the page.
 templ Home(featuredPosts []models.Post, featuredProjects []models.Project) {
-	@layout.Shell("Jonathan Schwarzhaupt", "home") {
-		<header class="hero">
-			<div class="hero-scene" aria-hidden="true"></div>
-			<div class="hero-inner">
-				@meCard()
-			</div>
-		</header>
-		<main class="site-main home-sections">
-			if len(featuredProjects) > 0 {
-				<section class="reveal">
-					<div class="section-head">
-						<div>
-							<h2>Projects</h2>
-							<p>Longer builds I write about as I go.</p>
-						</div>
-						<a href="/projects" class="more-link">All projects →</a>
-					</div>
-					@projectGrid(featuredProjects)
-				</section>
-			}
-			<section class="split reveal">
-				<div class="split-intro">
-					<h2>Experience</h2>
-					<p>From running infrastructure to owning data. Every role, with the work that mattered.</p>
-					<a href="/experience" class="more-link">Full timeline →</a>
+	@layout.Shell("Jonathan Schwarzhaupt", Headline+" "+homeBio, "home") {
+		<main id="main">
+			<header class="hero">
+				<div class="hero-scene" aria-hidden="true"></div>
+				<div class="hero-inner">
+					@meCard()
 				</div>
-				@roleTimeline()
-			</section>
-			if len(featuredPosts) > 0 {
+			</header>
+			<div class="site-main home-sections">
+				if len(featuredProjects) > 0 {
+					<section class="reveal">
+						<div class="section-head">
+							<div>
+								<h2>Projects</h2>
+								<p>Longer builds I write about as I go.</p>
+							</div>
+							<a href="/projects" class="more-link">All projects →</a>
+						</div>
+						@projectGrid(featuredProjects)
+					</section>
+				}
 				<section class="split reveal">
 					<div class="split-intro">
-						<h2>Notes</h2>
-						<p>Short write-ups from the work. Each one says why it matters.</p>
-						<a href="/posts" class="more-link">All notes →</a>
+						<h2>Experience</h2>
+						<p>From running infrastructure to owning data. Every role, with the work that mattered.</p>
+						<a href="/experience" class="more-link">Full timeline →</a>
 					</div>
-					<ul class="note-list">
-						for _, post := range featuredPosts {
-							@noteRow(post)
-						}
-					</ul>
+					@roleTimeline()
 				</section>
-			}
+				if len(featuredPosts) > 0 {
+					<section class="split reveal">
+						<div class="split-intro">
+							<h2>Notes</h2>
+							<p>Short write-ups from the work. Each one says why it matters.</p>
+							<a href="/posts" class="more-link">All notes →</a>
+						</div>
+						<ul class="note-list">
+							for _, post := range featuredPosts {
+								@noteRow(post)
+							}
+						</ul>
+					</section>
+				}
+			</div>
 		</main>
 		<section class="home-close">
 			<div class="home-close-scene" aria-hidden="true"></div>

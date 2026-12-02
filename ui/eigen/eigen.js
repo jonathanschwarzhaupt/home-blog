@@ -220,6 +220,14 @@
       else hideTip();
     });
   }
+  // Keyboard: a focused [data-tip] shows its tip above itself.
+  document.addEventListener("focusin", (event) => {
+    const source = event.target.closest?.("[data-tip]");
+    if (!source?.dataset.tip) return;
+    const { left, top, width } = source.getBoundingClientRect();
+    showTip({ clientX: left + width / 2, clientY: top }, source.dataset.tip);
+  });
+  document.addEventListener("focusout", hideTip);
   document.documentElement.addEventListener("pointerleave", hideTip);
   addEventListener("scroll", hideTip, { passive: true });
 

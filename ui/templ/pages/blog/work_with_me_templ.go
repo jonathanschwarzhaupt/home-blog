@@ -228,7 +228,7 @@ func WorkWithMe() templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Page("Work with me", "work").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page("Work with me", "Data readiness reviews, first data platforms and team training for healthtech companies hiring their first data person.", "work").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

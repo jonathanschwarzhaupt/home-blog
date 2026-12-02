@@ -8,7 +8,7 @@ import (
 )
 
 templ ProjectView(project models.Project, posts []models.Post) {
-	@layout.Page(project.Name, "projects") {
+	@layout.Page(project.Name, project.Description, "projects") {
 		<article class="detail">
 			<div class="detail-head">
 				@backLink("/projects", "Projects")

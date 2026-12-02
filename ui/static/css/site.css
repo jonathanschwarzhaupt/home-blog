@@ -39,6 +39,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Skip to content: first thing a keyboard reaches, out of sight until then. */
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+.skip-link:focus-visible { translate: none; }
+
 :where(a, button):focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 2px;

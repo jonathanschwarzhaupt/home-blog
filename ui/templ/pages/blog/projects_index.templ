@@ -8,7 +8,7 @@ import (
 )
 
 templ ProjectsIndex(projects []models.Project, filters ProjectFilters, totalPages int) {
-	@layout.Page("Projects", "projects") {
+	@layout.Page("Projects", "Longer builds, written up note by note.", "projects") {
 		@pageHead("Projects", "Longer builds, written up note by note. Each project collects every note about it, start to finish.")
 		if len(projects) == 0 {
 			<p class="empty">No projects match these filters.</p>

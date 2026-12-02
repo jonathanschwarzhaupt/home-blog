@@ -9,7 +9,7 @@ import (
 // before the body, and a short author card at the end. A post without a
 // slug is an unsaved preview (/admin/preview), marked as one.
 templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
-	@layout.Page(post.Title, "notes") {
+	@layout.Page(post.Title, post.SoWhat, "notes") {
 		<article class="detail" data-narrow>
 			<div class="detail-head">
 				@backLink("/posts", "Notes")

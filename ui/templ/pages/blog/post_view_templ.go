@@ -232,7 +232,7 @@ func PostView(post models.Post, projects []models.Project, bodyHTML string) temp
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Page(post.Title, "notes").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page(post.Title, post.SoWhat, "notes").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

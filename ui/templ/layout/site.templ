@@ -28,14 +28,23 @@ const (
 // stylesheet, the floating nav, and whatever the page puts in it. Home
 // uses it directly (full-bleed scene, its own closing footer); every other
 // page goes through Page, and admin pages through AdminPage.
-templ Shell(title, current string) {
+templ Shell(title, description, current string) {
 	<!DOCTYPE html>
 	<html lang="en">
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-			<title>{ title }</title>
+			<title>{ pageTitle(title) }</title>
+			<meta name="description" content={ pageDescription(description) }/>
+			<meta property="og:title" content={ pageTitle(title) }/>
+			<meta property="og:description" content={ pageDescription(description) }/>
+			<meta property="og:type" content="website"/>
 			<link rel="preload" href="/static/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin/>
+			if current == "admin" {
+				<link rel="preload" href="/static/images/scene-admin.jpg" as="image" fetchpriority="high"/>
+			} else {
+				<link rel="preload" href="/static/images/scene.jpg" as="image" fetchpriority="high"/>
+			}
 			<link rel="stylesheet" href="/eigen/eigen.css"/>
 			<link rel="stylesheet" href="/static/css/site.css"/>
 			if Features.Admin {
@@ -51,6 +60,7 @@ templ Shell(title, current string) {
 			}
 		</head>
 		<body>
+			<a href="#main" class="skip-link">Skip to content</a>
 			@siteNav(current)
 			{ children... }
 		</body>
@@ -70,10 +80,10 @@ templ speculationRules() {
 
 // Page is every page but Home: a strip of the valley under the nav, the
 // page's content in the shared column, and the plain footer.
-templ Page(title, current string) {
-	@Shell(title, current) {
+templ Page(title, description, current string) {
+	@Shell(title, description, current) {
 		<div class="site-banner" aria-hidden="true"></div>
-		<main class="site-main">
+		<main id="main" class="site-main">
 			{ children... }
 		</main>
 		@SiteFooter(false)
@@ -84,9 +94,9 @@ templ Page(title, current string) {
 // flash from the last save, then the page in the shared column. No footer;
 // only I see these.
 templ AdminPage(title, flash string) {
-	@Shell(title+" · Admin", "admin") {
+	@Shell(title+" · Admin", "", "admin") {
 		<div class="site-banner" data-admin aria-hidden="true"></div>
-		<main class="site-main admin">
+		<main id="main" class="site-main admin">
 			if flash != "" {
 				<p class="admin-flash" role="status">{ flash }</p>
 			}
@@ -143,6 +153,7 @@ templ SiteFooter(glass bool) {
 		class="site-footer"
 		if glass {
 			data-glass
+			role="contentinfo"
 		}
 	>
 		<div class="site-footer-owner">

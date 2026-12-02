@@ -136,7 +136,7 @@ func ProjectsIndex(projects []models.Project, filters ProjectFilters, totalPages
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Page("Projects", "projects").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page("Projects", "Longer builds, written up note by note.", "projects").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

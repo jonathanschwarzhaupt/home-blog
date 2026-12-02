@@ -3,7 +3,7 @@ package blog
 import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 
 templ About(bodyHTML string, skillGroups []SkillGroup) {
-	@layout.Page("About", "about") {
+	@layout.Page("About", aboutLede, "about") {
 		@pageHead("About", aboutLede)
 		<div class="about">
 			<div class="about-aside">

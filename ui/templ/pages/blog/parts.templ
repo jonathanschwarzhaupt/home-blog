@@ -26,7 +26,7 @@ templ factList() {
 			<div>
 				<dt>
 					if f.tip != "" {
-						<span data-tip={ f.tip } tabindex="0">{ f.label }</span>
+						<span data-tip={ f.tip } tabindex="0">{ f.label }<span class="eigen-sr-only"> ({ f.tip })</span></span>
 					} else {
 						{ f.label }
 					}
