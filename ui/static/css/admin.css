@@ -7,7 +7,7 @@
    "backstage" at a glance. Cropped lower than the public banner to show it. */
 .site-banner[data-admin] {
   background-image: url("/static/images/scene-admin.jpg");
-  background-color: #3b4c6b;
+  background-color: var(--night-sky);
   background-position: 78% 80%;
 }
 
@@ -57,8 +57,8 @@
   border-radius: var(--radius-full);
   background: var(--card);
   box-shadow: var(--lift), inset 0 0 0 1px var(--border);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 .admin-flash::before {
   content: "";
@@ -88,14 +88,14 @@
   gap: 4px;
 }
 .form-group-label h2 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 1.5rem;
 }
 .form-group-label p {
   color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
 }
 .form-group-label p + p { padding-top: 10px; }
 
@@ -121,9 +121,9 @@
 .field[data-grow] { flex: 1 1 240px; }
 .field > label,
 .field > legend {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: 20px;
+  line-height: 1.25rem;
 }
 .field > label span { color: var(--muted-foreground); font-weight: 400; }
 
@@ -134,7 +134,7 @@
   background: var(--card);
   box-shadow: inset 0 0 0 1px var(--border);
   color: var(--foreground);
-  font-size: 16px;
+  font-size: 1rem;
   transition: box-shadow 150ms ease-out;
 }
 .admin :is(.eigen-input, .eigen-textarea, .admin-select):focus-visible {
@@ -148,10 +148,10 @@
 .admin .eigen-input[data-title] {
   height: auto;
   padding-block: 10px;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 650;
   letter-spacing: -0.02em;
-  line-height: 36px;
+  line-height: 2.25rem;
 }
 /* Eigen keeps a transparent border on textareas so the scrollbar clears
    the rounded corners; under the inset line it reads as a second frame. */
@@ -160,15 +160,15 @@
   min-height: 112px;
   padding: 14px 18px;
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 27px;
+  font-size: 1.0625rem;
+  line-height: 1.6875rem;
 }
 .admin .eigen-textarea[data-markdown] {
   min-height: 420px;
   padding: 18px 20px;
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 25px;
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
 }
 .admin-select {
   height: 44px;
@@ -179,16 +179,16 @@
 
 .field-error {
   color: var(--failed-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 .form-errors {
   padding: 14px 18px;
   border-radius: var(--radius);
   background: color-mix(in oklab, var(--failed) 10%, var(--card));
   color: var(--failed-text);
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
 }
 
 .check-list {
@@ -201,8 +201,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   cursor: pointer;
 }
 
@@ -213,9 +213,9 @@
   border: 0;
   background: none;
   color: var(--failed-text);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 1.5rem;
   cursor: pointer;
 }
 .danger-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -236,29 +236,29 @@
   flex: none;
   width: 96px;
   color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
   font-variant-numeric: tabular-nums;
 }
 .admin-row-lead[data-narrow] { width: 20px; }
 .admin-row-main {
   flex: 1;
   min-width: 0;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
 }
 .admin-row-main[data-strong] { font-weight: 600; }
 .admin-row-main small {
   display: block;
   color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
 }
 .admin-row-meta {
   flex: none;
   color: var(--muted-foreground);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   text-align: right;
 }
 .admin-row-actions {
@@ -271,9 +271,9 @@
   border: 0;
   background: none;
   color: var(--foreground);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 1.5rem;
   cursor: pointer;
 }
 .admin-row-actions :is(a, button):hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -315,15 +315,15 @@
 .admin-tile-title {
   display: flex;
   justify-content: space-between;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 1.5rem;
 }
 .admin-tile-title::after { content: "→"; color: var(--muted-foreground); font-weight: 400; }
 .admin-tile p {
   color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
 }
 
 /* ── Stats ── */
@@ -341,14 +341,14 @@
 }
 .stat-grid dt {
   color: var(--muted-foreground);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
 }
 .stat-grid dd {
   margin-top: 4px;
   font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
 }
 
 @media (max-width: 63.99rem) {
@@ -379,9 +379,9 @@
   border-radius: var(--radius-full);
   background: var(--foreground);
   color: var(--background);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 18px;
+  line-height: 1.125rem;
 }
 
 /* Skills: three inputs a row, under column headers. */
@@ -392,9 +392,9 @@
   gap: 8px;
 }
 .skill-grid-row [role="columnheader"] {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: 20px;
+  line-height: 1.25rem;
 }
 .skill-grid-row .field-error { grid-column: 1 / -1; }
 

@@ -93,6 +93,11 @@
     /* The valley: the sky behind the scene, and the beaver, the one accent. */
     --sky: #c4dce6;
     --beaver: #8c4a1f;
+    /* Behind the beaver mark, and under a chip being pointed at. */
+    --mark-ground: #fcf6ec;
+    --chip-hover: #e8e1d6;
+    /* The admin banner's night sky, shown until its image loads. */
+    --night-sky: #3b4c6b;
 
     /* Status: the only color there is. */
     --live: light-dark(#3f8f5a, oklch(0.74 0.17 150));
