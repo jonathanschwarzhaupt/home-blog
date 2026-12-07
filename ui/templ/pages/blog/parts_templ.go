@@ -131,7 +131,7 @@ func backLink(href, label string) templ.Component {
 	})
 }
 
-// factList is the Now / Before / Eigenbau rows, on Home and About.
+// factList is the Now / Before / Next rows, on Home and About.
 func factList() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context

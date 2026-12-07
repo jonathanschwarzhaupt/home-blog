@@ -25,7 +25,7 @@ type ProjectEditForm struct {
 // /projects order, so Position can show where this one sits.
 templ ProjectEdit(form ProjectEditForm, project models.Project, siblings []models.Project, postCount int, flash string) {
 	@layout.AdminPage("Edit "+project.Name, flash) {
-		@head("/admin", "Admin", project.Name, fmt.Sprintf("%s · lives at /projects/%s. The name is its URL, so it stays.", notes(postCount), project.Slug)) {
+		@head("/admin", "Admin", project.Name, fmt.Sprintf("%s. Lives at /projects/%s. The name is its URL, so it stays.", notes(postCount), project.Slug)) {
 			<a href={ templ.URL("/projects/" + project.Slug) } class="eigen-button">View</a>
 			@saveButton("project-form", "Save")
 		}

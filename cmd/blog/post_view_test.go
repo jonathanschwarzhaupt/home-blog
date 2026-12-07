@@ -208,7 +208,7 @@ func TestPostView_ShowsEditMenuInAdminMode(t *testing.T) {
 
 	assert.StringContains(t, string(body), `href="/posts/hello-world/edit"`)
 	// The note's title and So What name the page for search and sharing.
-	assert.StringContains(t, string(body), `<title>Hello World · Jonathan Schwarzhaupt</title>`)
+	assert.StringContains(t, string(body), `<title>Hello World | Jonathan Schwarzhaupt</title>`)
 	assert.StringContains(t, string(body), `<meta name="description" content="So what">`)
 	// Delete asks first via data-confirm (site.js); the CSP blocks onsubmit.
 	assert.StringContains(t, string(body), `data-confirm="Delete this post?`)

@@ -94,7 +94,7 @@ templ Page(title, description, current string) {
 // flash from the last save, then the page in the shared column. No footer;
 // only I see these.
 templ AdminPage(title, flash string) {
-	@Shell(title+" · Admin", "", "admin") {
+	@Shell(title+" | Admin", "", "admin") {
 		<div class="site-banner" data-admin aria-hidden="true"></div>
 		<main id="main" class="site-main admin">
 			if flash != "" {
@@ -162,7 +162,7 @@ templ SiteFooter(glass bool) {
 			if !glass {
 				<img src="/static/images/mark.jpg" alt="" width="24" height="24"/>
 			}
-			<span>© { copyrightYear() } Jonathan Schwarzhaupt · Munich</span>
+			<span>© { copyrightYear() } Jonathan Schwarzhaupt, Munich</span>
 		</div>
 		<div class="site-footer-links">
 			<a href={ templ.SafeURL("mailto:" + EmailAddress) }>Email</a>

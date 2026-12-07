@@ -16,10 +16,8 @@ templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
 				<h1>{ post.Title }</h1>
 				<div class="post-meta">
 					<time datetime={ FormatPostDate(post.PublishedAt) }>{ FormatLongDate(post.PublishedAt) }</time>
-					<span aria-hidden="true">·</span>
 					<span>{ readingTime(post.Body) }</span>
 					for _, p := range projects {
-						<span aria-hidden="true">·</span>
 						<a href={ templ.URL("/projects/" + p.Slug) } class="post-meta-project">Project: { p.Name }</a>
 					}
 					for _, tag := range post.Tags {
@@ -27,7 +25,7 @@ templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
 					}
 				</div>
 				if layout.Features.Admin && post.Slug == "" {
-					<p class="preview-note">Preview · not saved</p>
+					<p class="preview-note">Preview, not saved</p>
 				} else if layout.Features.Admin {
 					@postAdminActions(post.Slug)
 				}

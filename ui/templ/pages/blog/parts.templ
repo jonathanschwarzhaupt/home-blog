@@ -19,7 +19,7 @@ templ backLink(href, label string) {
 	<a href={ templ.URL(href) } class="back-link">‹ { label }</a>
 }
 
-// factList is the Now / Before / Eigenbau rows, on Home and About.
+// factList is the Now / Before / Next rows, on Home and About.
 templ factList() {
 	<dl class="facts">
 		for _, f := range facts {

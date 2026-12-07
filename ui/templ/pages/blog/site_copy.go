@@ -9,11 +9,11 @@ const (
 	// Headline is the one sentence the site leads with, on Home and on the
 	// author card under every Note.
 	Headline = "I build the data and AI a business runs on, close to the people who use it."
-	homeRole = "Founding engineer · Munich"
-	homeBio  = "Numbers leaders can steer by, on tools small enough to run."
+	homeRole = "Founding engineer in Munich"
+	homeBio  = "These days that means data-driven applications that go beyond the Power BI report, on tools small enough to run."
 )
 
-// fact is one row of the Now / Before / Eigenbau list on Home and About.
+// fact is one row of the Now / Before / Next list on Home and About.
 // tip, when set, explains the label on hover (Eigen UI's data-tip).
 type fact struct {
 	label string
@@ -25,7 +25,7 @@ type fact struct {
 var facts = []fact{
 	{label: "Now", value: "MediPulse, data and AI for about 300 medical practices"},
 	{label: "Before", value: "Senior data engineer at OMMAX, a digital consultancy"},
-	{label: "Eigenbau", tip: "German: self-built", lead: "Eigen", value: ", a data platform that runs on one server you own. I write up every step."},
+	{label: "Next", lead: "Eigen", value: ", a data platform that runs on one server you own. Planned for 2027."},
 }
 
 // role is one position on the Experience page; the newest comes first.
@@ -46,7 +46,7 @@ func (r role) companyLine() string {
 	if r.context == "" {
 		return r.company
 	}
-	return r.company + " · " + r.context
+	return r.company + ", " + r.context
 }
 
 type highlight struct {
@@ -61,10 +61,11 @@ var roles = []role{
 		current: true,
 		title:   "Founding engineer",
 		company: "MediPulse",
-		context: "healthtech, pre-seed",
+		context: "healthtech",
 		teaser:  "Data and AI for about 300 medical practices, so doctors spend less time running the practice and more on medicine.",
 		highlights: []highlight{
-			{name: "Every booking sorted, automatically", detail: "AI categorisation of each practice's bank transactions, live with customers within my first month.", stack: "LLMs · Python"},
+			{name: "Every booking sorted, automatically", detail: "AI categorisation of each practice's bank transactions, live with customers within my first month.", stack: "LLMs, Python"},
+			{name: "A backend shaped like the business", detail: "Services modelled on how a practice actually works, talking through events, so new features land without rewiring old ones.", stack: "Go, AWS, event-driven"},
 			{name: "A warning before cash runs short", detail: "Forecasts from a practice's income and spending, so it can act before the account gets tight. In progress.", stack: "Forecasting"},
 		},
 	},
@@ -75,8 +76,8 @@ var roles = []role{
 		context: "digital consultancy",
 		teaser:  "Led data platforms for clinic groups end to end, and built the reporting the partners run the firm on.",
 		highlights: []highlight{
-			{name: "A clinic chain that plans its year on data", detail: "Led a six-figure engagement and a team of four. The dashboards save three person-days a month and changed how the client sets targets.", stack: "Power BI · Python"},
-			{name: "The numbers the firm runs on", detail: "Profitability, margins and utilisation for about 300 employees. The partners use it for reviews, strategy and investor reporting.", stack: "Airflow · Redshift · Tableau"},
+			{name: "A clinic chain that plans its year on data", detail: "Led a six-figure engagement and a team of four. The dashboards save three person-days a month and changed how the client sets targets.", stack: "Power BI, Python"},
+			{name: "The numbers the firm runs on", detail: "Profitability, margins and utilisation for about 300 employees. The partners use it for reviews, strategy and investor reporting.", stack: "Airflow, Redshift, Tableau"},
 			{name: "Reporting for 35+ dermatology clinics", detail: "Owned the group's production data platform for over two years, and coached their team until they could run it.", stack: "Azure Synapse"},
 			{name: "An analytics agent for deal teams", detail: "With the transaction advisory practice, from the first problem to roll-out. Saves 10+ consultant hours per engagement.", stack: "AI agents"},
 			{name: "The Small Data Chapter", detail: "Started and led an internal group for lean, open-source tools over heavyweight enterprise stacks. It shaped how the practice builds.", stack: "DuckDB"},

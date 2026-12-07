@@ -57,7 +57,7 @@ templ postFields(form PostForm, allProjects []models.Project) {
 				@fieldError(form.FieldErrors["published_at"])
 			</div>
 			<div class="field" data-grow>
-				<label for="tags">Tags <span>· comma-separated</span></label>
+				<label for="tags">Tags <span>(comma-separated)</span></label>
 				<input id="tags" name="tags" value={ form.Tags } class="eigen-input"/>
 			</div>
 			if len(allProjects) > 0 {

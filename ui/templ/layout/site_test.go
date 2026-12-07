@@ -6,7 +6,7 @@ func TestPageTitle(t *testing.T) {
 	tests := map[string]string{
 		"":                      "Jonathan Schwarzhaupt",
 		"Jonathan Schwarzhaupt": "Jonathan Schwarzhaupt",
-		"About":                 "About · Jonathan Schwarzhaupt",
+		"About":                 "About | Jonathan Schwarzhaupt",
 	}
 	for in, want := range tests {
 		if got := pageTitle(in); got != want {

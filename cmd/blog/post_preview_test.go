@@ -50,7 +50,7 @@ func TestPostPreview_RendersTheFormAsTheNoteWithoutSaving(t *testing.T) {
 	assert.StringContains(t, html, "Why it matters")
 	assert.StringContains(t, html, "<em>emphasis</em>")
 	assert.StringContains(t, html, "Project: Homelab")
-	assert.StringContains(t, html, "Preview · not saved")
+	assert.StringContains(t, html, "Preview, not saved")
 }
 
 func TestPostPreview_NotFoundInPublicMode(t *testing.T) {

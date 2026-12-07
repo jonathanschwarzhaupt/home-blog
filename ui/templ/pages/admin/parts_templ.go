@@ -389,12 +389,12 @@ func invalid(msg string) templ.Attributes {
 	return templ.Attributes{"aria-invalid": "true"}
 }
 
-// wordCount is the "1,284 words · 6 min" under a body, at the 220 words a
+// wordCount is the "1,284 words, 6 min" under a body, at the 220 words a
 // minute the public reading time uses.
 func wordCount(body string) string {
 	words := len(strings.Fields(body))
 	minutes := max(1, (words+219)/220)
-	return fmt.Sprintf("%s words · %d min", thousands(words), minutes)
+	return fmt.Sprintf("%s words, %d min", thousands(words), minutes)
 }
 
 func thousands(n int) string {

@@ -345,7 +345,7 @@ func aboutSummary(savedAt time.Time, revisions int) string {
 	if earlier := revisions - 1; earlier > 0 {
 		parts = append(parts, count(earlier, "earlier version")+" to restore")
 	}
-	return strings.Join(parts, " · ") + "."
+	return strings.Join(parts, ", ") + "."
 }
 
 var _ = templruntime.GeneratedTemplate

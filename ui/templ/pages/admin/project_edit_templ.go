@@ -99,7 +99,7 @@ func ProjectEdit(form ProjectEditForm, project models.Project, siblings []models
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = head("/admin", "Admin", project.Name, fmt.Sprintf("%s · lives at /projects/%s. The name is its URL, so it stays.", notes(postCount), project.Slug)).Render(templ.WithChildren(ctx, templ_7745c5c3_Var3), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = head("/admin", "Admin", project.Name, fmt.Sprintf("%s. Lives at /projects/%s. The name is its URL, so it stays.", notes(postCount), project.Slug)).Render(templ.WithChildren(ctx, templ_7745c5c3_Var3), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
