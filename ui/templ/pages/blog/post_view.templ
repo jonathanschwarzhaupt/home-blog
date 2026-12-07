@@ -51,7 +51,9 @@ templ PostView(post models.Post, projects []models.Project, bodyHTML string) {
 					<p class="author-card-name">Jonathan Schwarzhaupt</p>
 					<p>{ Headline }</p>
 				</div>
-				<a href="/work-with-me">Work with me →</a>
+				if layout.Features.Freelance {
+					<a href="/work-with-me">Work with me →</a>
+				}
 			</footer>
 		</article>
 	}

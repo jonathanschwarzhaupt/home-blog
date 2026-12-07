@@ -3,10 +3,10 @@ package blog
 import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 
 // Experience is the "Ledger": one row per role, the work inside it with
-// its stack and the number that moved, then education and skills.
+// its stack, then education and skills.
 templ Experience(skillGroups []SkillGroup) {
-	@layout.Page("Experience", "From running infrastructure to owning data: every role, with the work that mattered.", "experience") {
-		@pageHead("Experience", "Ten years from servers to data. Every role, and the work inside it that changed how the company worked.")
+	@layout.Page("Experience", "From analytics intern to founding engineer: every role, with the work that mattered.", "experience") {
+		@pageHead("Experience", "From analysing companies to building the data they run on. Every role, and the work inside it that changed how a business decides.")
 		<div class="ledger">
 			for i, r := range roles {
 				<section
@@ -33,7 +33,6 @@ templ Experience(skillGroups []SkillGroup) {
 									<p>{ h.detail }</p>
 								</div>
 								<p class="ledger-stack">{ h.stack }</p>
-								<p class="ledger-outcome">{ h.outcome }</p>
 							</li>
 						}
 					</ul>

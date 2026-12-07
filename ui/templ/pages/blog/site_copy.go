@@ -2,15 +2,15 @@ package blog
 
 // The copy for the pages that aren't backed by the database: the me card,
 // Experience and Work with me. It changes a few times a year, so it lives
-// here, and git is its edit history. Most of it is still placeholder text
-// from the Paper designs.
+// here, and git is its edit history. Work with me is still placeholder
+// text from the Paper designs, and stays hidden until BLOG_FREELANCE is on.
 
 const (
 	// Headline is the one sentence the site leads with, on Home and on the
 	// author card under every Note.
-	Headline = "I build the data function at fast-growing healthtech companies."
-	homeRole = "Data engineer · Munich"
-	homeBio  = "Pipelines, a warehouse and reporting your team can trust, kept simple enough to run."
+	Headline = "I build the data and AI a business runs on, close to the people who use it."
+	homeRole = "Founding engineer · Munich"
+	homeBio  = "Numbers leaders can steer by, on tools small enough to run."
 )
 
 // fact is one row of the Now / Before / Eigenbau list on Home and About.
@@ -23,8 +23,8 @@ type fact struct {
 }
 
 var facts = []fact{
-	{label: "Now", value: "Data and platform engineering at a healthtech SaaS"},
-	{label: "Before", value: "DevOps engineer, business degree"},
+	{label: "Now", value: "MediPulse, data and AI for about 300 medical practices"},
+	{label: "Before", value: "Senior data engineer at OMMAX, a digital consultancy"},
 	{label: "Eigenbau", tip: "German: self-built", lead: "Eigen", value: ", a data platform that runs on one server you own. I write up every step."},
 }
 
@@ -50,43 +50,47 @@ func (r role) companyLine() string {
 }
 
 type highlight struct {
-	name    string
-	detail  string
-	stack   string
-	outcome string
+	name   string
+	detail string
+	stack  string
 }
 
 var roles = []role{
 	{
-		period:  "2024 – now",
+		period:  "2026 – now",
 		current: true,
-		title:   "Data & platform engineer",
-		company: "Healthtech SaaS",
-		context: "first data hire",
-		teaser:  "Built the data function from zero: warehouse, pipelines and the reporting leadership runs the company on.",
+		title:   "Founding engineer",
+		company: "MediPulse",
+		context: "healthtech, pre-seed",
+		teaser:  "Data and AI for about 300 medical practices, so doctors spend less time running the practice and more on medicine.",
 		highlights: []highlight{
-			{name: "Company metrics everyone agrees on", detail: "One modelled MRR in dbt with tests and owners. The board deck pulls from it.", stack: "dbt · Postgres", outcome: "3 → 1 MRR"},
-			{name: "Clinical data pipeline with consent built in", detail: "Pseudonymised at the edge, every consent flag respected.", stack: "Python · Airbyte", outcome: "Monthly → daily"},
+			{name: "Every booking sorted, automatically", detail: "AI categorisation of each practice's bank transactions, live with customers within my first month.", stack: "LLMs · Python"},
+			{name: "A warning before cash runs short", detail: "Forecasts from a practice's income and spending, so it can act before the account gets tight. In progress.", stack: "Forecasting"},
 		},
 	},
 	{
-		period:  "2022 – 2024",
-		title:   "Platform engineer",
-		company: "Healthtech SaaS",
-		teaser:  "Moved the product onto Kubernetes and gave every team a path to production in a day.",
+		period:  "2023 – 2026",
+		title:   "Senior data engineer",
+		company: "OMMAX",
+		context: "digital consultancy",
+		teaser:  "Led data platforms for clinic groups end to end, and built the reporting the partners run the firm on.",
 		highlights: []highlight{
-			{name: "From VMs to Kubernetes, no maintenance window", detail: "Every service onto managed Kubernetes with GitOps, one at a time.", stack: "Kubernetes · Argo CD", outcome: "2 wks → 1 day"},
-			{name: "Observability the on-call actually reads", detail: "Alerts cut to the ones that mean a customer is affected.", stack: "Grafana · SLOs", outcome: "−80% pages"},
+			{name: "A clinic chain that plans its year on data", detail: "Led a six-figure engagement and a team of four. The dashboards save three person-days a month and changed how the client sets targets.", stack: "Power BI · Python"},
+			{name: "The numbers the firm runs on", detail: "Profitability, margins and utilisation for about 300 employees. The partners use it for reviews, strategy and investor reporting.", stack: "Airflow · Redshift · Tableau"},
+			{name: "Reporting for 35+ dermatology clinics", detail: "Owned the group's production data platform for over two years, and coached their team until they could run it.", stack: "Azure Synapse"},
+			{name: "An analytics agent for deal teams", detail: "With the transaction advisory practice, from the first problem to roll-out. Saves 10+ consultant hours per engagement.", stack: "AI agents"},
+			{name: "The Small Data Chapter", detail: "Started and led an internal group for lean, open-source tools over heavyweight enterprise stacks. It shaped how the practice builds.", stack: "DuckDB"},
 		},
 	},
 	{
-		period:  "2020 – 2022",
-		title:   "DevOps engineer",
-		company: "Consultancy",
-		context: "insurance, retail",
-		teaser:  "CI/CD, cloud migrations and on-call for clients in insurance and retail.",
+		period:  "2021 – 2022",
+		title:   "Analytics intern",
+		company: "OMMAX",
+		context: "during my master's",
+		teaser:  "Built the firm's first KPI benchmark, still used by 200+ people a month when I left.",
 		highlights: []highlight{
-			{name: "Insurance core system to the cloud", detail: "A twenty-year-old policy system to AWS, with a regulator watching.", stack: "AWS · GitLab CI", outcome: "0 rollbacks"},
+			{name: "The firm's first KPI benchmark", detail: "Project and KPI data from 350+ anonymised companies, presented to the C-level and used by 200+ people a month.", stack: "Tableau"},
+			{name: "The sale of a German food startup", detail: "Competitor and digital KPI analysis across Europe for a company with about €60m in revenue.", stack: "Due diligence"},
 		},
 	},
 }
@@ -94,9 +98,9 @@ var roles = []role{
 var education = struct {
 	period, degree, detail string
 }{
-	period: "2016 – 2020",
-	degree: "B.Sc. Business Administration",
-	detail: "Where the interest in the numbers that run a company started.",
+	period: "2016 – 2022",
+	degree: "M.Sc. Business Analytics, Esade",
+	detail: "After a B.Sc. in International Management in Hamburg and a term at Boston University. Where the interest in the numbers that run a company started.",
 }
 
 // offer is one card on Work with me. name is the Eigen word for it.
@@ -129,4 +133,4 @@ var steps = []struct{ title, body string }{
 	{title: "Work in the open", body: "Weekly notes in your Slack, and everything handed over at the end."},
 }
 
-const aboutLede = "Business degree, then servers, then data. Now the person a company hires when it decides data deserves a team."
+const aboutLede = "Business degree, then data at a consultancy, now founding engineer. I do my best work close to the business, where I can see the impact."

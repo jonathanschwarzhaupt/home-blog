@@ -10,8 +10,8 @@ import (
 // PostsIndex is the Notes page: Posts grouped by month under a tag filter.
 // "Notes" is only the label readers see; the domain term stays Post.
 templ PostsIndex(posts []models.Post, filters PostFilters, totalPages int, allTags []string) {
-	@layout.Page("Notes", "Short write-ups from building data platforms and Eigen. Every note opens with why it matters.", "notes") {
-		@pageHead("Notes", "Short write-ups from building data functions and Eigen. Every note opens with why it matters.") {
+	@layout.Page("Notes", "Short write-ups from building data platforms, AI and Eigen. Every note opens with why it matters.", "notes") {
+		@pageHead("Notes", "Short write-ups from building data platforms, AI and Eigen. Every note opens with why it matters.") {
 			<a href="/feed.xml" class="chip">
 				@iconRSS()
 				RSS

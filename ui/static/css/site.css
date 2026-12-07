@@ -1030,15 +1030,6 @@ body {
   font-size: 0.875rem;
   line-height: 1.5rem;
 }
-.ledger-outcome {
-  flex: none;
-  width: 150px;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.5rem;
-  text-align: right;
-  white-space: nowrap;
-}
 .ledger-skills {
   display: flex;
   flex-direction: column;
@@ -1319,7 +1310,6 @@ body {
   .ledger-highlights li { flex-wrap: wrap; row-gap: 4px; }
   .ledger-highlight-text { flex-basis: 100%; }
   .ledger-stack { flex: 1; width: auto; }
-  .ledger-outcome { width: auto; }
   .offers,
   .steps { grid-template-columns: minmax(0, 1fr); }
 }

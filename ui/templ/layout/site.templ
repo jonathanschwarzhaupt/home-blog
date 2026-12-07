@@ -122,7 +122,9 @@ templ siteNav(current string) {
 			<img src="/static/images/mark.jpg" alt="" width="40" height="40"/>
 		</a>
 		for _, item := range navItems {
-			@navLink(item.key, item.href, item.label, item.key == current)
+			if item.key != "work" || Features.Freelance {
+				@navLink(item.key, item.href, item.label, item.key == current)
+			}
 		}
 		if Features.Admin {
 			@navLink("admin", "/admin", "Admin", current == "admin")

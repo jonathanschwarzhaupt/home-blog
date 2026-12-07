@@ -43,7 +43,7 @@ func TestExperience_RendersRolesAndSkillsFromDatabase(t *testing.T) {
 
 	html := string(body)
 	assert.StringContains(t, html, `<a href="/experience" class="site-nav-link" aria-current="page">`)
-	assert.StringContains(t, html, "Data &amp; platform engineer")
+	assert.StringContains(t, html, "Founding engineer")
 	assert.StringContains(t, html, "dbt, Postgres")
 }
 

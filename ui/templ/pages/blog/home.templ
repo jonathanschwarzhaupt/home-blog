@@ -33,7 +33,7 @@ templ Home(featuredPosts []models.Post, featuredProjects []models.Project) {
 				<section class="split reveal">
 					<div class="split-intro">
 						<h2>Experience</h2>
-						<p>From running infrastructure to owning data. Every role, with the work that mattered.</p>
+						<p>From analytics intern to founding engineer. Every role, with the work that mattered.</p>
 						<a href="/experience" class="more-link">Full timeline →</a>
 					</div>
 					@roleTimeline()
@@ -56,24 +56,26 @@ templ Home(featuredPosts []models.Post, featuredProjects []models.Project) {
 		</main>
 		<section class="home-close">
 			<div class="home-close-scene" aria-hidden="true"></div>
-			<div class="work-card reveal">
-				<div class="work-card-head">
-					<p>Work with me</p>
-					<h2>Hiring your first data person? Start with a few weeks of mine.</h2>
+			if layout.Features.Freelance {
+				<div class="work-card reveal">
+					<div class="work-card-head">
+						<p>Work with me</p>
+						<h2>Hiring your first data person? Start with a few weeks of mine.</h2>
+					</div>
+					<dl class="offer-rows">
+						for _, o := range offerTeasers {
+							<div>
+								<dt>{ o.title }</dt>
+								<dd>{ o.body }</dd>
+							</div>
+						}
+					</dl>
+					<div class="work-card-foot">
+						<p>{ availability }</p>
+						<a href="/work-with-me" class="underline-link">More on how I work →</a>
+					</div>
 				</div>
-				<dl class="offer-rows">
-					for _, o := range offerTeasers {
-						<div>
-							<dt>{ o.title }</dt>
-							<dd>{ o.body }</dd>
-						</div>
-					}
-				</dl>
-				<div class="work-card-foot">
-					<p>{ availability }</p>
-					<a href="/work-with-me" class="underline-link">More on how I work →</a>
-				</div>
-			</div>
+			}
 			@layout.SiteFooter(true)
 		</section>
 	}

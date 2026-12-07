@@ -23,7 +23,9 @@ func (app *application) routes() http.Handler {
 	mux.HandleFunc("GET /feed.xml", app.feed)
 	mux.HandleFunc("GET /about", app.about)
 	mux.HandleFunc("GET /experience", app.experience)
-	mux.HandleFunc("GET /work-with-me", app.workWithMe)
+	if layout.Features.Freelance {
+		mux.HandleFunc("GET /work-with-me", app.workWithMe)
+	}
 
 	if layout.Features.Admin {
 		dynamic := alice.New(preventCSRF, app.sessionManager.LoadAndSave)
