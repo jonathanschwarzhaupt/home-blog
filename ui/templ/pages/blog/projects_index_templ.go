@@ -48,7 +48,7 @@ func ProjectsIndex(projects []models.Project, filters ProjectFilters, totalPages
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = pageHead("Projects", "Longer builds, written up note by note. Each project collects every note about it, start to finish.").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = pageHead("Projects", "Things I build on the side, written up as I go. Each project collects its notes, from the first one to the latest.").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -136,7 +136,7 @@ func ProjectsIndex(projects []models.Project, filters ProjectFilters, totalPages
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Page("Projects", "Longer builds, written up note by note.", "projects").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page("Projects", "Things I build on the side, written up as I go.", "projects").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -5,8 +5,8 @@ import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 // Experience is the "Ledger": one row per role, the work inside it with
 // its stack, then education and skills.
 templ Experience(skillGroups []SkillGroup) {
-	@layout.Page("Experience", "From analytics intern to founding engineer: every role, with the work that mattered.", "experience") {
-		@pageHead("Experience", "From analysing companies to building the data they run on. Every role, and the work inside it that changed how a business decides.")
+	@layout.Page("Experience", "From analytics intern to founding engineer: every role and what I worked on.", "experience") {
+		@pageHead("Experience", "I started out analysing companies and ended up building the data they run on. Here's every role, and the work that stuck with me.")
 		<div class="ledger">
 			for i, r := range roles {
 				<section

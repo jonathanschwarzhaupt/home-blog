@@ -62,7 +62,7 @@ func Home(featuredPosts []models.Post, featuredProjects []models.Project) templ.
 				return templ_7745c5c3_Err
 			}
 			if len(featuredProjects) > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<section class=\"reveal\"><div class=\"section-head\"><div><h2>Projects</h2><p>Longer builds I write about as I go.</p></div><a href=\"/projects\" class=\"more-link\">All projects →</a></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<section class=\"reveal\"><div class=\"section-head\"><div><h2>Projects</h2><p>Things I build on the side, written up as I go.</p></div><a href=\"/projects\" class=\"more-link\">All projects →</a></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -75,7 +75,7 @@ func Home(featuredPosts []models.Post, featuredProjects []models.Project) templ.
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<section class=\"split reveal\"><div class=\"split-intro\"><h2>Experience</h2><p>From analytics intern to founding engineer. Every role, with the work that mattered.</p><a href=\"/experience\" class=\"more-link\">Full timeline →</a></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<section class=\"split reveal\"><div class=\"split-intro\"><h2>Experience</h2><p>From analytics intern to founding engineer, and what I actually worked on along the way.</p><a href=\"/experience\" class=\"more-link\">Full timeline →</a></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -88,7 +88,7 @@ func Home(featuredPosts []models.Post, featuredProjects []models.Project) templ.
 				return templ_7745c5c3_Err
 			}
 			if len(featuredPosts) > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<section class=\"split reveal\"><div class=\"split-intro\"><h2>Notes</h2><p>Short write-ups from the work. Each one says why it matters.</p><a href=\"/posts\" class=\"more-link\">All notes →</a></div><ul class=\"note-list\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<section class=\"split reveal\"><div class=\"split-intro\"><h2>Notes</h2><p>Short notes on what I learned, usually the day I learned it.</p><a href=\"/posts\" class=\"more-link\">All notes →</a></div><ul class=\"note-list\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

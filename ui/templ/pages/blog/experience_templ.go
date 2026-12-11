@@ -45,7 +45,7 @@ func Experience(skillGroups []SkillGroup) templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = pageHead("Experience", "From analysing companies to building the data they run on. Every role, and the work inside it that changed how a business decides.").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = pageHead("Experience", "I started out analysing companies and ended up building the data they run on. Here's every role, and the work that stuck with me.").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -258,7 +258,7 @@ func Experience(skillGroups []SkillGroup) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Page("Experience", "From analytics intern to founding engineer: every role, with the work that mattered.", "experience").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page("Experience", "From analytics intern to founding engineer: every role and what I worked on.", "experience").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

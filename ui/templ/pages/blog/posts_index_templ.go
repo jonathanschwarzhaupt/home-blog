@@ -76,7 +76,7 @@ func PostsIndex(posts []models.Post, filters PostFilters, totalPages int, allTag
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = pageHead("Notes", "Short write-ups from building data platforms, AI and Eigen. Every note opens with why it matters.").Render(templ.WithChildren(ctx, templ_7745c5c3_Var3), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = pageHead("Notes", "Short notes on what I learned building data platforms, AI and my homelab. Each one starts with the so what.").Render(templ.WithChildren(ctx, templ_7745c5c3_Var3), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -218,7 +218,7 @@ func PostsIndex(posts []models.Post, filters PostFilters, totalPages int, allTag
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layout.Page("Notes", "Short write-ups from building data platforms, AI and Eigen. Every note opens with why it matters.", "notes").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layout.Page("Notes", "Short notes on what I learned building data platforms, AI and my homelab. Each one starts with the so what.", "notes").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

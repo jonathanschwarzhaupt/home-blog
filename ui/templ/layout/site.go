@@ -15,7 +15,7 @@ func copyrightYear() string {
 const siteName = "Jonathan Schwarzhaupt"
 
 // defaultDescription is the meta description of pages without their own.
-const defaultDescription = "Jonathan Schwarzhaupt is a founding engineer in Munich who builds data-driven applications that go beyond the report, close to the people who use them."
+const defaultDescription = "Jonathan Schwarzhaupt is a founding engineer in Munich who builds data and AI products close to the business."
 
 func pageTitle(title string) string {
 	if title == "" || title == siteName {
