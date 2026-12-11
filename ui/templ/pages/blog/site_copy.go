@@ -62,11 +62,11 @@ var roles = []role{
 		title:   "Founding engineer",
 		company: "MediPulse",
 		context: "healthtech",
-		teaser:  "Data and AI for about 300 medical practices, so doctors spend less time running the practice and more on medicine.",
+		teaser:  "Building up the data function for ML and AI in a startup that already runs on data, for about 300 medical practices.",
 		highlights: []highlight{
-			{name: "Every booking sorted, automatically", detail: "AI categorisation of each practice's bank transactions, live with customers within my first month.", stack: "LLMs, Python"},
-			{name: "A backend shaped like the business", detail: "Services modelled on how a practice actually works, talking through events, so new features land without rewiring old ones.", stack: "Go, AWS, event-driven"},
-			{name: "A warning before cash runs short", detail: "Forecasts from a practice's income and spending, so it can act before the account gets tight. In progress.", stack: "Forecasting"},
+			{name: "Categorising bank transactions", detail: "An ML model that sorts each practice's bank transactions into categories. Live with customers.", stack: "ML, Python"},
+			{name: "A data API in the existing backend", detail: "I own the backend code and integration that slot the new data function into the existing domain-driven, event-driven architecture.", stack: "Go, DDD, AWS"},
+			{name: "Cash flow forecasting", detail: "Forecasts from a practice's income and spending, so it can see a tight month coming. In progress.", stack: "Forecasting"},
 		},
 	},
 	{
@@ -100,8 +100,8 @@ var education = struct {
 	period, degree, detail string
 }{
 	period: "2016 – 2022",
-	degree: "M.Sc. Business Analytics, Esade",
-	detail: "After a B.Sc. in International Management in Hamburg and a term at Boston University. Where the interest in the numbers that run a company started.",
+	degree: "M.Sc. International Management, then M.Sc. Business Analytics, Esade",
+	detail: "Before that, a B.Sc. in International Management in Hamburg and a term at Boston University. The analytics master is where the interest in the numbers that run a company started.",
 }
 
 // offer is one card on Work with me. name is the Eigen word for it.
