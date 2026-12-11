@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/jonathanschwarzhaupt/home-blog/compare/v0.5.3...v0.6.0) (2026-12-11)
+
+
+### Features
+
+* redesign the site on Eigen UI ([#99](https://github.com/jonathanschwarzhaupt/home-blog/issues/99)) ([da4fab8](https://github.com/jonathanschwarzhaupt/home-blog/commit/da4fab8be9a4d4db6d0cc1c12d33b9c944a15d82))
+
 ## [0.5.3](https://github.com/jonathanschwarzhaupt/home-blog/compare/v0.5.2...v0.5.3) (2026-08-20)
 
 
