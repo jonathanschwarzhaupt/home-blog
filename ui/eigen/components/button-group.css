@@ -1,0 +1,17 @@
+@layer eigen-components {
+  /* Buttons that belong together, side by side. The outer corners are the
+     ones of a button, the inner ones the small step. */
+  .eigen-button-group {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .eigen-button-group > .eigen-button { border-radius: var(--radius-sm); }
+  .eigen-button-group > .eigen-button:first-child {
+    border-start-start-radius: var(--radius-md);
+    border-end-start-radius: var(--radius-md);
+  }
+  .eigen-button-group > .eigen-button:last-child {
+    border-start-end-radius: var(--radius-md);
+    border-end-end-radius: var(--radius-md);
+  }
+}

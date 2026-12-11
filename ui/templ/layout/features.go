@@ -14,6 +14,11 @@ type FeatureFlags struct {
 	// always registered regardless of mode, admin mode's nav links to them
 	// are real links, not dead ones.
 	Admin bool
+
+	// Freelance shows Work with me: its nav item, the page itself, the
+	// card that closes Home and the link under every Note. Off, the route
+	// isn't registered and nothing links to it. Set from BLOG_FREELANCE.
+	Freelance bool
 }
 
 var Features FeatureFlags

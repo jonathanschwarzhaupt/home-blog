@@ -2,46 +2,48 @@ package admin
 
 import (
 	"strconv"
+	"time"
 
 	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/button"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
 templ AboutHistory(revisions []models.AboutRevision, flash string) {
-	@layout.Base("About History", flash) {
-		@layout.BackLink("/admin/about/edit")
-		<h1 class="text-2xl font-semibold tracking-tight">About History</h1>
-		<p class="mt-1 text-sm text-muted-foreground">Every saved version — restoring makes a copy of it the current version, it never rewrites history.</p>
-		<ul class="mt-6 flex list-none flex-col gap-3 p-0">
-			for i, revision := range revisions {
-				<li>
-					@revisionRow(revision, i == 0)
-				</li>
+	@layout.AdminPage("About history", flash) {
+		@head("/admin/about/edit", "About page", "About history", "Every saved version, newest first. Restoring saves a copy as the newest; nothing is ever overwritten.")
+		<div class="form-groups">
+			@group("Versions", count(len(revisions), "version")+".", "") {
+				<ol class="admin-rows">
+					for i, revision := range revisions {
+						@revisionRow(revision, i == 0)
+					}
+				</ol>
 			}
-		</ul>
+		</div>
 	}
 }
 
 templ revisionRow(revision models.AboutRevision, current bool) {
-	<div class="flex items-center justify-between gap-4 rounded-md border border-border px-4 py-3">
-		<div>
-			<p class="text-sm font-medium">
-				{ revision.CreatedAt.Format("2006-01-02 15:04") }
-				if current {
-					<span class="ml-2 text-xs text-muted-foreground">(current)</span>
-				}
-			</p>
-			<p class="mt-1 line-clamp-1 text-sm text-muted-foreground">{ preview(revision.Body) }</p>
-		</div>
-		if !current {
-			<form method="POST" action={ templ.SafeURL("/admin/about/history/" + strconv.FormatInt(revision.ID, 10) + "/restore") }>
-				@button.Button(button.Props{Type: button.TypeSubmit, Variant: button.VariantOutline, Size: button.SizeSm}) {
-					Restore
-				}
-			</form>
+	<li
+		class="admin-row"
+		if current {
+			aria-current="true"
 		}
-	</div>
+	>
+		<time class="admin-row-lead" datetime={ revision.CreatedAt.Format(time.RFC3339) }>{ revision.CreatedAt.Format("Jan 2, 15:04") }</time>
+		<span class="admin-row-main">
+			<small>{ preview(revision.Body) }</small>
+		</span>
+		<span class="admin-row-actions">
+			if current {
+				<span class="admin-row-meta">(current)</span>
+			} else {
+				<form method="POST" action={ templ.SafeURL("/admin/about/history/" + strconv.FormatInt(revision.ID, 10) + "/restore") }>
+					<button type="submit">Restore</button>
+				</form>
+			}
+		</span>
+	</li>
 }
 
 // preview trims a revision's body to a single-line-ish snippet for the

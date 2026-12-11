@@ -60,6 +60,7 @@ func main() {
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 
 	features, unrecognized := parseFeatures(opts.features)
+	features.Freelance = opts.freelance
 	layout.Features = features
 	if len(unrecognized) > 0 {
 		logger.Warn("ignoring unrecognized -features entries", "unrecognized", unrecognized)

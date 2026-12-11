@@ -1,0 +1,132 @@
+@layer eigen-components {
+  /* A list is only rows, with a thin line between them. A card is the
+     surface under them. */
+  .eigen-list {
+    --item-edge: var(--space-5);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .eigen-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    min-height: var(--row);
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--item-edge);
+    border: 0;
+    background: none;
+    text-align: left;
+    outline: none;
+  }
+  /* The line over every item but the first; it starts where the text does. */
+  .eigen-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--item-edge);
+    right: var(--item-edge);
+    height: 1px;
+    background: var(--border);
+  }
+  .eigen-item:first-child::before { display: none; }
+  .eigen-item:has(> [data-lead])::before { left: calc(var(--item-edge) + 3rem); }
+  /* The light of an item: the same gap on every side, so two lit items never
+     touch. Its corners are the card's minus the two gaps, all four the same. */
+  .eigen-item::after {
+    content: "";
+    position: absolute;
+    inset: var(--inset);
+    z-index: -1;
+    border-radius: var(--lit);
+  }
+  .eigen-item,
+  .eigen-expand > summary {
+    --lit: max(0px, calc(var(--radius-lg) - 2 * var(--inset)));
+  }
+  .eigen-item[data-control] { flex-wrap: wrap; }
+  .eigen-item[data-control] > .eigen-select { flex: none; width: var(--select-width, 9rem); }
+  :is(a, button, label).eigen-item { cursor: pointer; }
+  :is(a, button, label).eigen-item:is(:hover, :focus-visible)::after,
+  a.eigen-item[aria-current]::after,
+  label.eigen-item:is(:has(:checked), :has(:focus-visible))::after {
+    background: var(--hover);
+  }
+  :is(a, button, label).eigen-item:active::after {
+    background: var(--active);
+  }
+  /* A lit item and the lines next to it give way. */
+  :is(a, button, label).eigen-item:is(:hover, :focus-visible)::before,
+  :is(a, button, label).eigen-item:is(:hover, :focus-visible) + :is(.eigen-item, .eigen-expand)::before,
+  a.eigen-item[aria-current]::before,
+  a.eigen-item[aria-current] + :is(.eigen-item, .eigen-expand)::before,
+  label.eigen-item:is(:has(:checked), :has(:focus-visible))::before,
+  label.eigen-item:is(:has(:checked), :has(:focus-visible)) + :is(.eigen-item, .eigen-expand)::before {
+    opacity: 0;
+  }
+  button.eigen-item[data-danger] { color: var(--failed-text); }
+  label.eigen-item input:is([type="radio"], [type="checkbox"]) { position: absolute; opacity: 0; pointer-events: none; }
+
+  .eigen-item-text { flex: 1; min-width: 0; }
+  .eigen-item-name {
+    display: block;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .eigen-item-note {
+    display: block;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A hint says what the item is about, in a sentence that wraps. */
+  .eigen-item-hint {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+  .eigen-item-value {
+    flex: none;
+    max-width: 50%;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .eigen-chevron,
+  .eigen-item-check,
+  .eigen-out {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: var(--muted-foreground);
+    -webkit-mask: url("../icons/chevron-right.svg") center / contain no-repeat;
+    mask: url("../icons/chevron-right.svg") center / contain no-repeat;
+  }
+  .eigen-out {
+    -webkit-mask-image: url("../icons/external.svg");
+    mask-image: url("../icons/external.svg");
+  }
+  .eigen-item-check {
+    visibility: hidden;
+    background: var(--foreground);
+    -webkit-mask-image: url("../icons/check.svg");
+    mask-image: url("../icons/check.svg");
+  }
+  label.eigen-item:has(:checked) .eigen-item-check { visibility: visible; }
+
+  .eigen-item > [data-lead] { display: flex; flex: none; }
+}

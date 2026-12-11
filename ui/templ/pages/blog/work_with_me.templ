@@ -1,0 +1,58 @@
+package blog
+
+import (
+	"strconv"
+
+	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
+)
+
+templ WorkWithMe() {
+	@layout.Page("Work with me", "Data readiness reviews, first data platforms and team training for healthtech companies hiring their first data person.", "work") {
+		@pageHead("Work with me", "For healthtech companies about to hire their first data person, or a few months into it. I take on two projects at a time.")
+		<div class="offers">
+			for _, o := range offers {
+				<section class="offer">
+					<p class="offer-kicker">{ o.name }, { o.duration }</p>
+					<h2>{ o.title }</h2>
+					<p class="offer-body">{ o.body }</p>
+					<p class="offer-pricing">{ o.pricing }</p>
+				</section>
+			}
+		</div>
+		<section class="ledger-group" data-first>
+			<h2 class="ledger-group-title">How it works</h2>
+			<ol class="steps">
+				for i, s := range steps {
+					<li>
+						<span class="steps-number">{ strconv.Itoa(i + 1) }</span>
+						<p class="steps-title">{ s.title }</p>
+						<p>{ s.body }</p>
+					</li>
+				}
+			</ol>
+		</section>
+		<section class="ledger-group">
+			<h2 class="ledger-group-title">Products</h2>
+			<div class="product">
+				<div>
+					<p class="product-name">Eigenbox <span class="eigen-badge">2027</span></p>
+					<p>Eigen as a box: managed, on your hardware, or at the edge. Follow along in the Eigen notes.</p>
+				</div>
+				<a href="/posts?tag=eigen" class="more-link" data-strong>Eigen notes →</a>
+			</div>
+		</section>
+		<section class="contact-card">
+			<img src="/static/images/jonathan-card.jpg" alt="" width="72" height="72"/>
+			<div>
+				<h2>Write to me directly</h2>
+				<p>A few lines on your company and where data hurts. I reply within two working days.</p>
+			</div>
+			<span class="contact-card-email">
+				<a href={ templ.SafeURL("mailto:" + layout.EmailAddress) }>{ layout.EmailAddress }</a>
+				<button type="button" class="contact-card-copy" data-copy={ layout.EmailAddress } aria-label="Copy email address" title="Copy">
+					@iconCopy()
+				</button>
+			</span>
+		</section>
+	}
+}

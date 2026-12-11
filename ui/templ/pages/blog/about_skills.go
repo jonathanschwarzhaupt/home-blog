@@ -1,6 +1,10 @@
 package blog
 
-import "github.com/jonathanschwarzhaupt/home-blog/internal/models"
+import (
+	"strings"
+
+	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
+)
 
 // SkillGroup is every Skill sharing a Category, in the order that Category
 // is first encountered.
@@ -29,4 +33,14 @@ func GroupSkills(skills []models.Skill) []SkillGroup {
 	}
 
 	return groups
+}
+
+// skillNames is a group's skills as one comma-separated line, for the
+// Experience ledger.
+func skillNames(group SkillGroup) string {
+	names := make([]string, len(group.Skills))
+	for i, s := range group.Skills {
+		names[i] = s.Name
+	}
+	return strings.Join(names, ", ")
 }

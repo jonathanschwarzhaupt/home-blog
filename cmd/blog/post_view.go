@@ -36,5 +36,11 @@ func (app *application) postView(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	app.render(w, r, http.StatusOK, blog.PostView(post, bodyHTML))
+	dbProjects, err := app.db.GetProjectsForPost(ctx, post.ID)
+	if err != nil {
+		app.serverError(w, r, models.WrapDBError(err))
+		return
+	}
+
+	app.render(w, r, http.StatusOK, blog.PostView(post, projectsFromDatabase(dbProjects), bodyHTML))
 }

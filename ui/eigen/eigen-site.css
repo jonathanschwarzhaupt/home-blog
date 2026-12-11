@@ -1,0 +1,13 @@
+/* The part of Eigen this site uses, so a page loads ten stylesheets
+   instead of all of eigen.css's. Add a component here when a page starts
+   using it. chart.css is here for the tip (data-tip). */
+@import "theme.css";
+@import "layout.css";
+@import "components/shared.css";
+@import "components/text.css";
+@import "components/button.css";
+@import "components/field.css";
+@import "components/check.css";
+@import "components/badge.css";
+@import "components/prose.css";
+@import "components/chart.css";

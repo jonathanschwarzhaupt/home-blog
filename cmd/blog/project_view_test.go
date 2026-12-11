@@ -59,10 +59,9 @@ func TestProjectView_ListsPostsOldestFirst(t *testing.T) {
 	secondIdx := strings.Index(html, "Part Two")
 	assert.True(t, firstIdx >= 0 && secondIdx >= 0 && firstIdx < secondIdx)
 
-	// Exercises PostCard's tag-badge rendering path through the Project
-	// view specifically, not just Home (which shares the same component).
-	assert.StringContains(t, html, "go")
-	assert.StringContains(t, html, "homelab")
+	// Each note row carries its So What and a machine-readable date.
+	assert.StringContains(t, html, "the beginning")
+	assert.StringContains(t, html, `datetime="2026-01-01"`)
 }
 
 func TestProjectView_UnknownSlugNotFound(t *testing.T) {
@@ -119,7 +118,9 @@ func TestProjectView_ShowsAdminMenuWhenEnabled(t *testing.T) {
 	// The delete confirm names the actual post count (2 here) — it must not
 	// be a generic "are you sure" that leaves the not-deleting-posts
 	// guarantee implicit.
-	assert.StringContains(t, html, "(event,2)")
+	// It is a data-confirm attribute (handled by site.js) because the CSP
+	// blocks inline handlers.
+	assert.StringContains(t, html, `data-confirm="Delete this project? Its 2 posts will not be deleted`)
 }
 
 func TestProjectView_HidesAdminMenuWhenDisabled(t *testing.T) {

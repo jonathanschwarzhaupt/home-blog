@@ -1,0 +1,97 @@
+package admin
+
+import (
+	"fmt"
+	"strings"
+)
+
+// head opens every admin page the way pageHead opens the public ones: a
+// back link, the big title and a lede. Children are the page's actions
+// (Save last), level with the lede.
+templ head(backHref, backLabel, title, lede string) {
+	<header class="admin-head">
+		<a href={ templ.URL(backHref) } class="back-link">‹ { backLabel }</a>
+		<div class="page-head">
+			<div class="page-head-text">
+				<h1>{ title }</h1>
+				if lede != "" {
+					<p>{ lede }</p>
+				}
+			</div>
+			<div class="admin-head-actions">
+				{ children... }
+			</div>
+		</div>
+	</header>
+}
+
+// group is one ledger row of a form: the label column (title, a sentence
+// of help) and the fields beside it. forID ties the title to the field it
+// names; leave it empty when the group holds several fields.
+templ group(title, help, forID string) {
+	<section class="form-group">
+		<div class="form-group-label">
+			<h2>
+				if forID != "" {
+					<label for={ forID }>{ title }</label>
+				} else {
+					{ title }
+				}
+			</h2>
+			if help != "" {
+				<p>{ help }</p>
+			}
+		</div>
+		<div class="form-group-body">
+			{ children... }
+		</div>
+	</section>
+}
+
+// formErrors lists errors that belong to the whole form, above it.
+templ formErrors(errs []string) {
+	if len(errs) > 0 {
+		<div class="form-errors" role="alert">
+			for _, err := range errs {
+				<p>{ err }</p>
+			}
+		</div>
+	}
+}
+
+// fieldError is the message under one field, if it has one.
+templ fieldError(msg string) {
+	if msg != "" {
+		<p class="field-error">{ msg }</p>
+	}
+}
+
+// saveButton submits the form with the given id from outside it, so Save
+// can sit in the page head with the other actions.
+templ saveButton(formID, label string) {
+	<button type="submit" form={ formID } class="eigen-button" data-kind="primary">{ label }</button>
+}
+
+// invalid is aria-invalid for a field with an error, nothing otherwise.
+func invalid(msg string) templ.Attributes {
+	if msg == "" {
+		return nil
+	}
+	return templ.Attributes{"aria-invalid": "true"}
+}
+
+// wordCount is the "1,284 words, 6 min" under a body, at the 220 words a
+// minute the public reading time uses.
+func wordCount(body string) string {
+	words := len(strings.Fields(body))
+	minutes := max(1, (words+219)/220)
+	return fmt.Sprintf("%s words, %d min", thousands(words), minutes)
+}
+
+func thousands(n int) string {
+	s := fmt.Sprint(n)
+	for i := len(s) - 3; i > 0; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return s
+}

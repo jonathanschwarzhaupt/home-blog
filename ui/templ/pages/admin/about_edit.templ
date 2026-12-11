@@ -2,10 +2,6 @@ package admin
 
 import (
 	"github.com/jonathanschwarzhaupt/home-blog/internal/validator"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/alert"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/button"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/label"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/textarea"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
@@ -18,34 +14,25 @@ type AboutEditForm struct {
 }
 
 templ AboutEdit(form AboutEditForm, flash string) {
-	@layout.Base("Edit About", flash) {
-		@layout.BackLink("/admin")
-		<div class="flex items-center justify-between gap-4">
-			<h1 class="text-2xl font-semibold tracking-tight">Edit About</h1>
-			<a href="/admin/about/history" class="text-sm text-primary hover:underline">History</a>
-		</div>
-		<form method="POST" action="/admin/about/edit" class="mt-6 flex flex-col gap-4">
-			if len(form.NonFieldErrors) > 0 {
-				@alert.Alert(alert.Props{Variant: alert.VariantDestructive}) {
-					@alert.Description() {
-						for _, err := range form.NonFieldErrors {
-							<p>{ err }</p>
-						}
-					}
-				}
-			}
-			<div class="flex flex-col gap-1.5">
-				@label.Label(label.Props{For: "body", Error: form.FieldErrors["body"]}) {
-					Body (Markdown)
-				}
-				@textarea.Textarea(textarea.Props{ID: "body", Name: "body", Value: form.Body, Rows: 20})
-				if err, ok := form.FieldErrors["body"]; ok {
-					<p class="text-sm text-destructive">{ err }</p>
-				}
-			</div>
-			@button.Button(button.Props{Type: button.TypeSubmit}) {
-				Save
-			}
+	@layout.AdminPage("About page", flash) {
+		@head("/admin", "Admin", "About page", "The text beside your photo on /about. Every save keeps the version before it.") {
+			<a href="/admin/about/history" class="eigen-button">History</a>
+			<a href="/about" class="eigen-button">View</a>
+			@saveButton("about-form", "Save")
+		}
+		@formErrors(form.NonFieldErrors)
+		<form id="about-form" method="POST" action="/admin/about/edit" class="form-groups">
+			<section class="form-group">
+				<div class="form-group-label">
+					<h2><label for="body">Text</label></h2>
+					<p>Markdown.</p>
+					<p>{ wordCount(form.Body) }</p>
+				</div>
+				<div class="form-group-body">
+					<textarea id="body" name="body" rows="20" class="eigen-textarea" data-markdown { invalid(form.FieldErrors["body"])... }>{ form.Body }</textarea>
+					@fieldError(form.FieldErrors["body"])
+				</div>
+			</section>
 		</form>
 	}
 }

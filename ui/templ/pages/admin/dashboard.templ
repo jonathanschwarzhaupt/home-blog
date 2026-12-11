@@ -1,21 +1,115 @@
 package admin
 
 import (
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
-templ Dashboard(flash string) {
-	@layout.Base("Admin", flash) {
-		@layout.BackLink("/")
-		<h1 class="text-2xl font-semibold tracking-tight">Admin</h1>
-		<ul class="mt-6 flex list-none flex-col gap-3 p-0 text-sm">
-			<li><a href="/posts/new" class="text-primary hover:underline">New Post</a></li>
-			<li><a href="/projects/new" class="text-primary hover:underline">New Project</a></li>
-			<li><a href="/admin/featured" class="text-primary hover:underline">Manage Featured</a></li>
-			<li><a href="/admin/order" class="text-primary hover:underline">Manage Order</a></li>
-			<li><a href="/admin/about/edit" class="text-primary hover:underline">Edit About</a></li>
-			<li><a href="/admin/skills" class="text-primary hover:underline">Manage Skills</a></li>
-			<li><a href="/admin/stats" class="text-primary hover:underline">Stats</a></li>
-		</ul>
+// DashboardData is what the admin home summarises.
+type DashboardData struct {
+	RecentPosts      []models.Post
+	PostCount        int
+	FeaturedPosts    int
+	FeaturedProjects int
+	ProjectsInOrder  []models.Project
+	AboutSavedAt     time.Time
+	AboutRevisions   int
+	Skills           int
+	SkillGroups      int
+}
+
+// Dashboard is the admin home: write, the newest notes to jump into, and
+// a tile per thing that shapes what readers see first.
+templ Dashboard(data DashboardData, flash string) {
+	@layout.AdminPage("Admin", flash) {
+		@head("/", "Site", "Admin", "Write, and curate what Home and the lists show. Only you see this.") {
+			<a href="/admin/stats" class="eigen-button">Stats</a>
+			<a href="/projects/new" class="eigen-button">New project</a>
+			<a href="/posts/new" class="eigen-button" data-kind="primary">New note</a>
+		}
+		<div class="form-groups">
+			<section class="form-group">
+				<div class="form-group-label">
+					<h2>Notes</h2>
+					<p>{ fmt.Sprintf("%d published", data.PostCount) }</p>
+					<p><a href="/posts" class="more-link">All notes →</a></p>
+				</div>
+				<ul class="admin-rows">
+					for _, post := range data.RecentPosts {
+						<li class="admin-row">
+							<time class="admin-row-lead" datetime={ post.PublishedAt.Format("2006-01-02") }>{ shortDate(post.PublishedAt) }</time>
+							<a href={ templ.URL("/posts/" + post.Slug) } class="admin-row-main" data-strong>{ post.Title }</a>
+							<span class="admin-row-actions">
+								<a href={ templ.URL("/posts/" + post.Slug + "/edit") }>Edit</a>
+							</span>
+						</li>
+					}
+				</ul>
+			</section>
+			@group("Curate", "What readers see first, and in which order.", "") {
+				<div class="admin-tiles">
+					@tile("/admin/featured", "Featured on Home", fmt.Sprintf("%s and %s, in the order Home shows them.", count(data.FeaturedPosts, "note"), count(data.FeaturedProjects, "project")))
+					@tile("/admin/order", "Project order", projectOrderSummary(data.ProjectsInOrder))
+					@tile("/admin/about/edit", "About page", aboutSummary(data.AboutSavedAt, data.AboutRevisions))
+					@tile("/admin/skills", "Skills", fmt.Sprintf("%s in %s, on About and Experience.", count(data.Skills, "skill"), count(data.SkillGroups, "group")))
+				</div>
+			}
+		</div>
 	}
+}
+
+templ tile(href, title, summary string) {
+	<a href={ templ.URL(href) } class="admin-tile">
+		<span class="admin-tile-title">{ title }</span>
+		<p>{ summary }</p>
+	</a>
+}
+
+// shortDate is "Feb 6" this year, "Dec 14, 2025" before.
+func shortDate(t time.Time) string {
+	if t.Year() == time.Now().Year() {
+		return t.Format("Jan 2")
+	}
+	return t.Format("Jan 2, 2006")
+}
+
+// count is "1 note", "3 notes", "no notes".
+func count(n int, noun string) string {
+	switch n {
+	case 0:
+		return "no " + noun + "s"
+	case 1:
+		return "1 " + noun
+	}
+	return fmt.Sprintf("%d %ss", n, noun)
+}
+
+// projectOrderSummary names the first two projects, as /projects lists them.
+func projectOrderSummary(projects []models.Project) string {
+	switch len(projects) {
+	case 0:
+		return "No projects yet."
+	case 1:
+		return projects[0].Name + " is the only one."
+	}
+	s := projects[0].Name + " first, then " + projects[1].Name
+	if rest := len(projects) - 2; rest > 0 {
+		s += fmt.Sprintf(", then %d more", rest)
+	}
+	return s + "."
+}
+
+func aboutSummary(savedAt time.Time, revisions int) string {
+	if revisions == 0 {
+		return "Not written yet."
+	}
+	parts := []string{"Saved " + shortDate(savedAt)}
+	if earlier := revisions - 1; earlier > 0 {
+		parts = append(parts, count(earlier, "earlier version")+" to restore")
+	}
+	return strings.Join(parts, ", ") + "."
 }

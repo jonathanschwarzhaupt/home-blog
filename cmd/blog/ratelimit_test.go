@@ -32,6 +32,29 @@ func TestRateLimiter_BlocksOverLimit(t *testing.T) {
 	assert.Equal(t, rec2.Code, http.StatusTooManyRequests)
 }
 
+func TestRateLimiter_AssetsNeitherLimitedNorCounted(t *testing.T) {
+	rl := newRateLimiter(1, 1, true)
+
+	handler := rl.middleware(newTestHandler())
+
+	for _, path := range []string{"/eigen/eigen.css", "/eigen/components/button.css", "/static/css/site.css"} {
+		for range 3 {
+			req := httptest.NewRequest(http.MethodGet, path, nil)
+			req.Header.Set("X-Real-IP", "1.2.3.4")
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, req)
+			assert.Equal(t, rec.Code, http.StatusOK)
+		}
+	}
+
+	// The page itself still gets the client's one token.
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	req.Header.Set("X-Real-IP", "1.2.3.4")
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	assert.Equal(t, rec.Code, http.StatusOK)
+}
+
 func TestRateLimiter_IndependentPerIP(t *testing.T) {
 	rl := newRateLimiter(1, 1, true)
 

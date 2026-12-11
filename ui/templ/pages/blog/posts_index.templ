@@ -4,64 +4,73 @@ import (
 	"strconv"
 
 	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/badge"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/utils"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
+// PostsIndex is the Notes page: Posts grouped by month under a tag filter.
+// "Notes" is only the label readers see; the domain term stays Post.
 templ PostsIndex(posts []models.Post, filters PostFilters, totalPages int, allTags []string) {
-	@layout.Base("Posts", "") {
-		<h1 class="mb-6 text-2xl font-semibold tracking-tight">Posts</h1>
+	@layout.Page("Notes", "Short notes on what I learned building data platforms, AI and my homelab. Each one starts with the so what.", "notes") {
+		@pageHead("Notes", "Short notes on what I learned building data platforms, AI and my homelab. Each one starts with the so what.") {
+			<a href="/feed.xml" class="chip">
+				@iconRSS()
+				RSS
+			</a>
+		}
 		if len(allTags) > 0 {
-			<div class="mb-4 flex flex-wrap items-center gap-2">
+			<nav class="tag-filter" aria-label="Filter by tag">
+				<a
+					href={ templ.URL(filters.TagLink("")) }
+					if filters.Tag == "" {
+						aria-current="true"
+					}
+				>All</a>
 				for _, tag := range allTags {
-					<a href={ templ.URL(filters.TagLink(tag)) }>
-						@badge.Badge(badge.Props{Variant: utils.IfElse(filters.Tag == tag, badge.VariantDefault, badge.VariantSecondary)}) {
-							{ tag }
+					<a
+						href={ templ.URL(filters.TagLink(tag)) }
+						if filters.Tag == tag {
+							aria-current="true"
 						}
-					</a>
+					>{ tag }</a>
 				}
-				if filters.Tag != "" {
-					<a href={ templ.URL(filters.TagLink("")) } class="text-sm text-muted-foreground hover:underline">Clear tag</a>
-				}
-			</div>
+			</nav>
 		}
-		<div class="mb-6 flex gap-4 text-sm">
-			<a href={ templ.URL(filters.SortLink("newest")) } class={ sortLinkClass(filters.Sort == "newest") }>Newest first</a>
-			<a href={ templ.URL(filters.SortLink("oldest")) } class={ sortLinkClass(filters.Sort == "oldest") }>Oldest first</a>
-		</div>
 		if len(posts) == 0 {
-			<p class="text-muted-foreground">No posts match these filters.</p>
+			<p class="empty">No posts match these filters.</p>
 		}
-		<ul class="flex list-none flex-col gap-4 p-0">
-			for _, post := range posts {
-				<li>
-					@PostCard(post)
-				</li>
-			}
-		</ul>
+		for i, group := range groupByMonth(posts) {
+			<section
+				class="ledger-group"
+				if i == 0 {
+					data-first
+				}
+			>
+				<h2>{ group.label }</h2>
+				<ul class="note-list">
+					for _, post := range group.posts {
+						@noteRow(post)
+					}
+				</ul>
+			</section>
+		}
 		@postsPagination(filters, totalPages)
 	}
 }
 
-func sortLinkClass(active bool) string {
-	return utils.IfElse(active, "font-medium text-foreground", "text-muted-foreground hover:text-primary")
-}
-
 templ postsPagination(filters PostFilters, totalPages int) {
 	if totalPages > 1 {
-		<div class="mt-6 flex items-center justify-between text-sm">
-			<div>
-				if filters.Page > 1 {
-					<a href={ templ.URL(filters.PageLink(filters.Page - 1)) } class="text-primary hover:underline">Previous</a>
-				}
-			</div>
-			<span class="text-muted-foreground">Page { strconv.Itoa(filters.Page) } of { strconv.Itoa(totalPages) }</span>
-			<div>
-				if filters.Page < totalPages {
-					<a href={ templ.URL(filters.PageLink(filters.Page + 1)) } class="text-primary hover:underline">Next</a>
-				}
-			</div>
-		</div>
+		<nav class="pagination" aria-label="Pages">
+			if filters.Page > 1 {
+				<a href={ templ.URL(filters.PageLink(filters.Page - 1)) }>‹ Previous</a>
+			} else {
+				<span></span>
+			}
+			<span>Page { strconv.Itoa(filters.Page) } of { strconv.Itoa(totalPages) }</span>
+			if filters.Page < totalPages {
+				<a href={ templ.URL(filters.PageLink(filters.Page + 1)) }>Next ›</a>
+			} else {
+				<span></span>
+			}
+		</nav>
 	}
 }

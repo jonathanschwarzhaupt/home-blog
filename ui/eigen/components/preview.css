@@ -1,0 +1,71 @@
+@layer eigen-components {
+  /* Preview: something shown live, its code behind a button. */
+  .eigen-preview {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .eigen-preview-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    min-height: 12rem;
+    padding: var(--space-8) var(--space-6);
+  }
+  .eigen-preview-stage > * { max-width: 100%; }
+  .eigen-preview-stage > :is(.eigen-list, .eigen-card, .eigen-grid, .eigen-columns, .eigen-stack, .eigen-field, .eigen-code, .eigen-command, .eigen-alert, .eigen-prose, .eigen-steps, .eigen-timeline, .eigen-scroll, .eigen-empty, .eigen-history, .eigen-footer, form, section, header, nav:not(.eigen-tabs, .eigen-breadcrumb, .eigen-row), eigen-calendar, eigen-chart) { width: 100%; }
+
+  /* What fills a whole page stays in the flow here. */
+  .eigen-preview-stage .eigen-bar { position: static; }
+  .eigen-preview-stage .eigen-centered { min-height: 0; }
+  .eigen-preview-stage .eigen-hero { --bar: 0rem; min-height: 0; }
+  .eigen-preview-stage .eigen-hero > :last-child { height: 8rem; }
+  .eigen-preview-stage .eigen-band { --band: 2rem; }
+
+  /* Pull the corner to watch it answer. */
+  .eigen-preview-stage[data-resize] {
+    align-items: stretch;
+    max-width: 100%;
+    min-width: 10rem;
+    overflow: auto;
+    resize: horizontal;
+  }
+
+  /* A whole page in a frame. */
+  .eigen-preview-stage:has(> iframe) { padding: 0; }
+  .eigen-preview-stage > iframe {
+    display: block;
+    width: 100%;
+    height: min(48rem, 80svh);
+    border: 0;
+  }
+
+  .eigen-preview-source { border-top: 1px solid var(--border); }
+  .eigen-preview-source > summary::-webkit-details-marker { display: none; }
+  .eigen-preview-source > summary .eigen-chevron { transition: rotate var(--fast) var(--ease); }
+  .eigen-preview-source[open] > summary .eigen-chevron { rotate: 90deg; }
+  .eigen-preview-source > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    padding: var(--space-3) var(--space-5);
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .eigen-preview-source > summary:hover,
+  .eigen-preview-source[open] > summary { color: var(--foreground); }
+  .eigen-preview-source > summary:focus-visible {
+    outline: none;
+    box-shadow: inset var(--focus);
+  }
+  .eigen-preview-source > .eigen-code {
+    border: 0;
+    border-radius: 0;
+  }
+}

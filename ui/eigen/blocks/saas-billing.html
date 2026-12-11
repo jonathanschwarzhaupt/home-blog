@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <meta name="description" content="A billing page in plain HTML and CSS. The plan, seats, the next renewal and every invoice. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">Billing</h1>
+        </div>
+      </header>
+      <!-- Team plan -->
+      <section class="eigen-card">
+        <div class="eigen-card-head">
+          <div class="eigen-stack" data-gap="1">
+            <h2 class="eigen-heading">Team plan</h2>
+            <p class="eigen-small eigen-muted">Renews on December 1</p>
+          </div>
+          <span class="eigen-number">$48</span>
+        </div>
+        <div class="eigen-stack" data-gap="2">
+          <div class="eigen-row" data-between>
+            <span class="eigen-text">Seats</span>
+            <span class="eigen-text eigen-digits">3 of 5</span>
+          </div>
+          <div class="eigen-meter" style="--value:60%">
+            <span></span>
+          </div>
+        </div>
+        <div class="eigen-card-foot">
+          <button type="button" class="eigen-button">Change plan</button>
+        </div>
+      </section>
+      <!-- Invoices -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Invoices</h2>
+        </div>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#billing" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">November 2026</div>
+              </div>
+              <span class="eigen-item-value">$48.00</span>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#billing" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">October 2026</div>
+              </div>
+              <span class="eigen-item-value">$48.00</span>
+              <i class="eigen-chevron"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail</title>
+  <meta name="description" content="A mail inbox in plain HTML and CSS. The list on the side, the open mail in the middle. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">Inbox</h1>
+          <div class="eigen-header-actions">
+            <button type="button" class="eigen-button" data-kind="primary">Write</button>
+          </div>
+        </div>
+      </header>
+      <!-- Cards -->
+      <div class="eigen-grid" data-cols="1-2">
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#mail" class="eigen-item" aria-current="true">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Grace Hopper</div>
+                <div class="eigen-item-note">Your invoice for November</div>
+              </div>
+            </a>
+            <a href="#mail" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Alan Turing</div>
+                <div class="eigen-item-note">Notes from the review</div>
+              </div>
+            </a>
+            <a href="#mail" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">Ada Lovelace</div>
+                <div class="eigen-item-note">Welcome to the team</div>
+              </div>
+            </a>
+          </div>
+        </section>
+        <article class="eigen-card">
+          <div class="eigen-stack" data-gap="1">
+            <h2 class="eigen-heading">Your invoice for November</h2>
+            <p class="eigen-small eigen-muted">Grace Hopper · Today at 08:41</p>
+          </div>
+          <hr class="eigen-separator">
+          <div class="eigen-prose">
+            <p>Hi Ada,</p>
+            <p>your invoice is ready. It comes to $48 and is due on December 1.</p>
+            <p>Thanks,<br>Grace</p>
+          </div>
+          <div class="eigen-card-foot">
+            <button type="button" class="eigen-button">Forward</button>
+            <button type="button" class="eigen-button" data-kind="primary">Reply</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<section class="eigen-card">
+  <div class="eigen-list">
+    <button type="button" class="eigen-item" data-open-dialog="demo-dialog" aria-haspopup="dialog">
+      <span class="eigen-strong">Open the dialog</span>
+    </button>
+  </div>
+</section>
+<dialog id="demo-dialog" class="eigen-dialog" aria-labelledby="demo-dialog-title">
+  <div class="eigen-stack" style="--gap:1.25rem">
+    <div class="eigen-stack" data-gap="1">
+      <h2 id="demo-dialog-title" class="eigen-heading">Stop my-app?</h2>
+      <p class="eigen-text eigen-muted">It goes offline until you start it.</p>
+    </div>
+    <div class="eigen-dialog-buttons">
+      <button type="button" class="eigen-button" data-close-dialog>Cancel</button>
+      <button type="button" class="eigen-button" data-kind="danger" data-close-dialog>Stop</button>
+    </div>
+  </div>
+</dialog>

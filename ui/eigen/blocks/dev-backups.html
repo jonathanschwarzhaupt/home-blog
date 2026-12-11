@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backups</title>
+  <meta name="description" content="A backups page in plain HTML and CSS. Copies, the newest one, the restore check and a way to restore. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-back">
+          <a href="#data" class="eigen-back">postgres-db</a>
+        </div>
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">Backups</h1>
+          <p class="eigen-header-line">
+            <i class="eigen-dot" data-state="live"></i>
+            <span>Checked today, it restores</span>
+          </p>
+          <div class="eigen-header-actions">
+            <button type="button" class="eigen-button" data-kind="primary">Back up now</button>
+          </div>
+        </div>
+      </header>
+      <!-- Cards -->
+      <div class="eigen-grid" data-fit style="--min:9rem">
+        <div class="eigen-card">
+          <span class="eigen-small eigen-muted">Copies</span>
+          <span class="eigen-number">48</span>
+        </div>
+        <div class="eigen-card">
+          <span class="eigen-small eigen-muted">Newest</span>
+          <span class="eigen-number">12m ago</span>
+        </div>
+        <div class="eigen-card">
+          <span class="eigen-small eigen-muted">In your bucket</span>
+          <span class="eigen-number">96 MB</span>
+        </div>
+      </div>
+      <!-- Restore a copy -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Restore a copy</h2>
+        </div>
+        <form class="eigen-stack" data-gap="3">
+          <section class="eigen-card">
+            <div class="eigen-list">
+              <label class="eigen-item">
+                <input type="radio" name="copy">
+                <span class="eigen-item-text">
+                  <span class="eigen-item-name">Nov 8, 09:00 UTC</span>
+                  <span class="eigen-item-note">Hourly · 2.1 MB</span>
+                </span>
+                <i class="eigen-item-check"></i>
+              </label>
+              <label class="eigen-item">
+                <input type="radio" name="copy" checked>
+                <span class="eigen-item-text">
+                  <span class="eigen-item-name">Nov 8, 08:00 UTC</span>
+                  <span class="eigen-item-note">Hourly · 2.0 MB</span>
+                </span>
+                <i class="eigen-item-check"></i>
+              </label>
+              <label class="eigen-item">
+                <input type="radio" name="copy">
+                <span class="eigen-item-text">
+                  <span class="eigen-item-name">Nov 7, 23:12 UTC</span>
+                  <span class="eigen-item-note">By hand · 1.9 MB</span>
+                </span>
+                <i class="eigen-item-check"></i>
+              </label>
+              <details class="eigen-expand">
+                <summary>
+                  <span class="eigen-fill eigen-truncate">45 more</span>
+                  <i class="eigen-chevron"></i>
+                </summary>
+                <div>
+                  <label class="eigen-item">
+                    <input type="radio" name="copy">
+                    <span class="eigen-item-text">
+                      <span class="eigen-item-name">Nov 7, 22:00 UTC</span>
+                      <span class="eigen-item-note">Hourly · 1.9 MB</span>
+                    </span>
+                    <i class="eigen-item-check"></i>
+                  </label>
+                </div>
+              </details>
+            </div>
+          </section>
+          <div class="eigen-row" data-end>
+            <button type="button" class="eigen-button" data-kind="danger" data-confirm="Restore over the live data? The data of the last 2 hours goes away." data-confirm-name="postgres-db">Restore</button>
+          </div>
+        </form>
+      </div>
+      <!-- Schedule -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Schedule</h2>
+        </div>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <div class="eigen-item" data-control>
+              <label for="every" class="eigen-item-text">
+                <span class="eigen-item-name">Back up</span>
+              </label>
+              <div class="eigen-select">
+                <button type="button" id="every" popovertarget="every-list" aria-label="Back up" style="anchor-name:--every">
+                  <span class="eigen-truncate" data-select-label>Every hour</span>
+                </button>
+                <div popover id="every-list" role="radiogroup" aria-label="Back up" style="position-anchor:--every">
+                  <label class="eigen-option">
+                    <input type="radio" name="every" checked>
+                    <span>Every hour</span>
+                  </label>
+                  <label class="eigen-option">
+                    <input type="radio" name="every">
+                    <span>Every day</span>
+                  </label>
+                  <label class="eigen-option">
+                    <input type="radio" name="every">
+                    <span>Every week</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="eigen-item" data-control>
+              <label for="check" class="eigen-item-text">
+                <span class="eigen-item-name">Daily check</span>
+                <span class="eigen-item-note">Restores the newest copy to see that it works</span>
+              </label>
+              <span class="eigen-switch">
+                <input id="check" type="checkbox" role="switch" autocomplete="off" checked>
+                <span></span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

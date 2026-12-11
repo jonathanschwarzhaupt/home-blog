@@ -1,18 +1,13 @@
 package blog
 
-import (
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
-)
+import "github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 
 templ NotFound() {
-	@layout.Base("Not Found", "") {
-		<div class="py-12 text-center">
-			<h1 class="text-2xl font-semibold tracking-tight">Page not found</h1>
-			<p class="mt-2 text-muted-foreground">There's nothing here</p>
-			<p class="mt-2 text-muted-foreground">The link might be old, the page never existed, or the beaver chew through the cable.</p>
-			<div class="mt-6">
-				<a href="/" class="text-primary hover:underline">Back to Home</a>
-			</div>
+	@layout.Page("Not Found", "", "") {
+		<div class="not-found">
+			<h1>Page not found</h1>
+			<p>The link might be old, the page never existed, or the beaver chewed through the cable.</p>
+			<a href="/" class="chip">Back to Home</a>
 		</div>
 	}
 }

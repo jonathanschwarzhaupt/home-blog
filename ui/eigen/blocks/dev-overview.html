@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview</title>
+  <meta name="description" content="An overview page for a deploy tool in plain HTML and CSS. What needs you first, then every app. Copy it, make it yours.">
+  <link rel="stylesheet" href="../eigen.css">
+  <script src="../eigen.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="eigen-bar">
+    <div class="eigen-page eigen-bar-inner">
+      <a href="#" class="eigen-row" data-gap="2" aria-label="Home">
+        <span class="eigen-heading">Acme</span>
+      </a>
+      <span class="eigen-fill"></span>
+      <button type="button" class="eigen-button" data-icon data-quiet aria-label="Switch the theme" data-mode-toggle>
+        <i class="eigen-icon eigen-icon-theme"></i>
+      </button>
+      <span class="eigen-avatar">
+        <span aria-hidden="true">AL</span>
+        <span class="eigen-sr-only">Ada Lovelace</span>
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="eigen-page eigen-content">
+      <!-- Title -->
+      <header class="eigen-header">
+        <div class="eigen-header-back"></div>
+        <div class="eigen-header-main">
+          <h1 class="eigen-title">2 things need you.</h1>
+          <p class="eigen-header-line eigen-muted">7 apps · 3 servers · every backup checked today</p>
+        </div>
+      </header>
+      <!-- Needs you -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Needs you</h2>
+        </div>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#deploys" class="eigen-item">
+              <span data-lead class="eigen-bubble">
+                <i class="eigen-icon eigen-icon-failed" data-size="s"></i>
+              </span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">blog</div>
+                <div class="eigen-item-note">v13 failed, v12 still runs</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#overview" class="eigen-item">
+              <span data-lead class="eigen-bubble" style="--tint:var(--running)">
+                <i class="eigen-icon eigen-icon-disk" data-size="s"></i>
+              </span>
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">web-2</div>
+                <div class="eigen-item-note">Disk is 91% full</div>
+              </div>
+              <i class="eigen-chevron"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+      <!-- Pinned -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Pinned</h2>
+        </div>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#app" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">my-app</div>
+              </div>
+              <span class="eigen-status" title="Live">
+                <i class="eigen-dot" data-state="live"></i>
+                <span class="eigen-sr-only">Live</span>
+              </span>
+              <i class="eigen-chevron"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+      <!-- Deployed last -->
+      <div class="eigen-section">
+        <div class="eigen-section-head">
+          <h2>Deployed last</h2>
+        </div>
+        <section class="eigen-card">
+          <div class="eigen-list">
+            <a href="#deploys" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">blog</div>
+                <div class="eigen-item-note">v12 still runs</div>
+              </div>
+              <span class="eigen-chip" data-state="failed">
+                <i class="eigen-dot" data-state="failed"></i>
+                <span>v13 failed</span>
+              </span>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#app" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">docs</div>
+              </div>
+              <span class="eigen-chip" data-state="running">
+                <i class="eigen-dot" data-state="running"></i>
+                <span>Deploying v8</span>
+              </span>
+              <i class="eigen-chevron"></i>
+            </a>
+            <a href="#app" class="eigen-item">
+              <div class="eigen-item-text">
+                <div class="eigen-item-name">shop</div>
+              </div>
+              <span class="eigen-status" title="Live">
+                <i class="eigen-dot" data-state="live"></i>
+                <span class="eigen-sr-only">Live</span>
+              </span>
+              <i class="eigen-chevron"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+      <!-- List -->
+      <section class="eigen-card">
+        <div class="eigen-list">
+          <a href="#apps" class="eigen-item">
+            <div class="eigen-item-text">
+              <div class="eigen-item-name">All apps</div>
+            </div>
+            <span class="eigen-item-value">7</span>
+            <i class="eigen-chevron"></i>
+          </a>
+          <a href="#overview" class="eigen-item">
+            <div class="eigen-item-text">
+              <div class="eigen-item-name">All servers</div>
+            </div>
+            <span class="eigen-item-value">3</span>
+            <i class="eigen-chevron"></i>
+          </a>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

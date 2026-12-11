@@ -32,7 +32,7 @@ func newTestApplication() *application {
 // in that mode: sessionManager/formDecoder non-nil, limiter nil. Most tests
 // exercise admin routes/behavior, so this is the default constructor.
 func newTestApplicationWithDB(db database.Querier) *application {
-	layout.Features.Admin = true
+	layout.Features = layout.FeatureFlags{Admin: true}
 
 	sessionManager := scs.New()
 	sessionManager.Lifetime = 12 * time.Hour
@@ -55,7 +55,7 @@ func newTestApplicationWithDB(db database.Querier) *application {
 // production relies on, instead of a fixture that has every field populated
 // regardless of mode.
 func newTestPublicApplicationWithDB(db database.Querier) *application {
-	layout.Features.Admin = false
+	layout.Features = layout.FeatureFlags{}
 
 	return &application{
 		logger:  slog.New(slog.NewTextHandler(io.Discard, nil)),

@@ -2,76 +2,134 @@ package blog
 
 import (
 	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/button"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
+// Home is the "Window" direction: the clay valley full-bleed, a card about
+// me floating on it, then teasers for Projects, Experience and Notes, and a
+// Work with me card on the landscape that closes the page.
 templ Home(featuredPosts []models.Post, featuredProjects []models.Project) {
-	@layout.Base("Home", "") {
-		<section>
-			<h1 class="text-3xl font-semibold tracking-tight">Jonathan Schwarzhaupt</h1>
-			<p class="mt-2 text-muted-foreground">
-				DevOps engineer. I write about the things I build and find interesting. Software,
-				infrastructure, things I learn and the occasional homelab tale or rant
-			</p>
-		</section>
-		if len(featuredPosts) > 0 {
-			<section class="mt-10">
-				<div class="flex items-baseline justify-between">
-					<h2 class="text-lg font-semibold tracking-tight">Posts</h2>
-					<a href="/posts" class="text-sm text-muted-foreground transition-colors hover:text-primary">See all posts</a>
+	@layout.Shell("Jonathan Schwarzhaupt", Headline+" "+homeBio, "home") {
+		<main id="main">
+			<header class="hero">
+				<div class="hero-scene" aria-hidden="true"></div>
+				<div class="hero-inner">
+					@meCard()
 				</div>
-				@scrollRow() {
-					for _, post := range featuredPosts {
-						@scrollItem() {
-							@PostCard(post)
-						}
-					}
+			</header>
+			<div class="site-main home-sections">
+				if len(featuredProjects) > 0 {
+					<section class="reveal">
+						<div class="section-head">
+							<div>
+								<h2>Projects</h2>
+								<p>Things I build on the side, written up as I go.</p>
+							</div>
+							<a href="/projects" class="more-link">All projects →</a>
+						</div>
+						@projectGrid(featuredProjects)
+					</section>
 				}
-			</section>
-		}
-		if len(featuredProjects) > 0 {
-			<section class="mt-10">
-				<div class="flex items-baseline justify-between">
-					<h2 class="text-lg font-semibold tracking-tight">Projects</h2>
-					<a href="/projects" class="text-sm text-muted-foreground transition-colors hover:text-primary">See all projects</a>
-				</div>
-				@scrollRow() {
-					for _, project := range featuredProjects {
-						@scrollItem() {
-							@ProjectCard(project)
-						}
-					}
-				}
-			</section>
-		}
-		<section class="mt-10">
-			<h2 class="text-lg font-semibold tracking-tight">About</h2>
-			<p class="mt-2 text-muted-foreground">
-				DevOps Engineer in healthtech, based in Munich. With a business
-				degree and a Kubernetes cluster at home
-			</p>
-			<div class="mt-3">
-				@button.Button(button.Props{Href: "/about", Variant: button.VariantLink, Class: "px-0"}) {
-					More about me
+				<section class="split reveal">
+					<div class="split-intro">
+						<h2>Experience</h2>
+						<p>From analytics intern to founding engineer, and what I actually worked on along the way.</p>
+						<a href="/experience" class="more-link">Full timeline →</a>
+					</div>
+					@roleTimeline()
+				</section>
+				if len(featuredPosts) > 0 {
+					<section class="split reveal">
+						<div class="split-intro">
+							<h2>Notes</h2>
+							<p>Short notes on what I learned, usually the day I learned it.</p>
+							<a href="/posts" class="more-link">All notes →</a>
+						</div>
+						<ul class="note-list">
+							for _, post := range featuredPosts {
+								@noteRow(post)
+							}
+						</ul>
+					</section>
 				}
 			</div>
+		</main>
+		<section class="home-close">
+			<div class="home-close-scene" aria-hidden="true"></div>
+			if layout.Features.Freelance {
+				<div class="work-card reveal">
+					<div class="work-card-head">
+						<p>Work with me</p>
+						<h2>Hiring your first data person? Start with a few weeks of mine.</h2>
+					</div>
+					<dl class="offer-rows">
+						for _, o := range offerTeasers {
+							<div>
+								<dt>{ o.title }</dt>
+								<dd>{ o.body }</dd>
+							</div>
+						}
+					</dl>
+					<div class="work-card-foot">
+						<p>{ availability }</p>
+						<a href="/work-with-me" class="underline-link">More on how I work →</a>
+					</div>
+				</div>
+			}
+			@layout.SiteFooter(true)
 		</section>
 	}
 }
 
-// scrollRow/scrollItem give featured content a lightweight "carousel-like"
-// feel via CSS scroll-snap alone — no JS. Each item is a fixed width
-// (scrollItem), not stretched to fill the row, so 1-2 featured items still
-// align cleanly instead of awkwardly spanning the full container width.
-templ scrollRow() {
-	<div class="mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
-		{ children... }
+templ meCard() {
+	<div class="me-card">
+		<div class="me-card-top">
+			<img src="/static/images/jonathan-card.jpg" alt="Jonathan Schwarzhaupt" width="132" height="158" class="me-card-photo"/>
+			<div>
+				<p class="me-card-name">Jonathan Schwarzhaupt</p>
+				<p class="me-card-role">{ homeRole }</p>
+			</div>
+		</div>
+		<h1 class="me-card-headline">{ Headline }</h1>
+		<p class="me-card-bio">{ homeBio }</p>
+		@factList()
+		<div class="chip-row">
+			@chipLink("mailto:"+layout.EmailAddress, "Email", false) {
+				@iconMail()
+			}
+			@chipLink(layout.LinkedInURL, "LinkedIn", true) {
+				@iconLinkedIn()
+			}
+			@chipLink(layout.GitHubURL, "GitHub", true) {
+				@iconGitHub()
+			}
+		</div>
 	</div>
 }
 
-templ scrollItem() {
-	<div class="w-72 shrink-0 snap-start">
-		{ children... }
-	</div>
+// roleTimeline is the short Experience teaser: a dot per role, the newest
+// one live, education last.
+templ roleTimeline() {
+	<ol class="timeline">
+		for _, r := range roles {
+			<li
+				if r.current {
+					data-current
+				}
+			>
+				<span class="timeline-period">{ r.period }</span>
+				<div>
+					<p class="timeline-title">{ r.title } at { r.company }</p>
+					<p class="timeline-body">{ r.teaser }</p>
+				</div>
+			</li>
+		}
+		<li>
+			<span class="timeline-period">{ education.period }</span>
+			<div>
+				<p class="timeline-title">{ education.degree }</p>
+				<p class="timeline-body">{ education.detail }</p>
+			</div>
+		</li>
+	</ol>
 }

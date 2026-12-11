@@ -2,11 +2,6 @@ package admin
 
 import (
 	"github.com/jonathanschwarzhaupt/home-blog/internal/validator"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/alert"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/button"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/input"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/label"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/textarea"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
@@ -18,57 +13,22 @@ type ProjectForm struct {
 }
 
 templ ProjectCreate(form ProjectForm, flash string) {
-	@layout.Base("New Project", flash) {
-		@layout.BackLink("/admin")
-		<form method="POST" action="/projects" class="flex flex-col gap-4">
-			if len(form.NonFieldErrors) > 0 {
-				@alert.Alert(alert.Props{Variant: alert.VariantDestructive}) {
-					@alert.Description() {
-						for _, err := range form.NonFieldErrors {
-							<p>{ err }</p>
-						}
-					}
-				}
+	@layout.AdminPage("New project", flash) {
+		@head("/admin", "Admin", "New project", "It goes to the end of /projects; move it up from its editor.") {
+			@saveButton("project-form", "Create")
+		}
+		@formErrors(form.NonFieldErrors)
+		<form id="project-form" method="POST" action="/projects" class="form-groups">
+			@group("Name", "Also its URL, which can't change later.", "name") {
+				<input id="name" name="name" value={ form.Name } class="eigen-input" data-title { invalid(form.FieldErrors["name"])... }/>
+				@fieldError(form.FieldErrors["name"])
 			}
-			<div class="flex flex-col gap-1.5">
-				@label.Label(label.Props{For: "name", Error: form.FieldErrors["name"]}) {
-					Name
-				}
-				@input.Input(input.Props{
-					ID:       "name",
-					Name:     "name",
-					Value:    form.Name,
-					HasError: form.FieldErrors["name"] != "",
-				})
-				if err, ok := form.FieldErrors["name"]; ok {
-					<p class="text-sm text-destructive">{ err }</p>
-				}
-			</div>
-			<div class="flex flex-col gap-1.5">
-				@label.Label(label.Props{For: "description"}) {
-					Description
-				}
-				@textarea.Textarea(textarea.Props{ID: "description", Name: "description", Value: form.Description, Rows: 4})
-			</div>
-			<div class="flex flex-col gap-1.5">
-				@label.Label(label.Props{For: "created_at", Error: form.FieldErrors["created_at"]}) {
-					Created
-				}
-				@input.Input(input.Props{
-					ID:       "created_at",
-					Name:     "created_at",
-					Type:     input.TypeDate,
-					Value:    form.CreatedAt,
-					HasError: form.FieldErrors["created_at"] != "",
-				})
-				if err, ok := form.FieldErrors["created_at"]; ok {
-					<p class="text-sm text-destructive">{ err }</p>
-				} else {
-					<p class="text-sm text-muted-foreground">Leave blank to use today's date.</p>
-				}
-			</div>
-			@button.Button(button.Props{Type: button.TypeSubmit}) {
-				Create Project
+			@group("Description", "One or two sentences. Shown on the project card and at the top of its page.", "description") {
+				<textarea id="description" name="description" rows="3" class="eigen-textarea">{ form.Description }</textarea>
+			}
+			@group("Started", "Leave empty for today.", "created_at") {
+				<input id="created_at" name="created_at" type="date" value={ form.CreatedAt } class="eigen-input" { invalid(form.FieldErrors["created_at"])... }/>
+				@fieldError(form.FieldErrors["created_at"])
 			}
 		</form>
 	}

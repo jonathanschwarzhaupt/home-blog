@@ -4,30 +4,27 @@ import (
 	"strconv"
 
 	"github.com/jonathanschwarzhaupt/home-blog/internal/models"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/alert"
-	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/components/button"
 	"github.com/jonathanschwarzhaupt/home-blog/ui/templ/layout"
 )
 
 templ PostEdit(form PostForm, slug string, allProjects []models.Project, flash string) {
-	@layout.Base("Edit Post", flash) {
-		@layout.BackLink("/posts/" + slug)
-		<form method="POST" action={ templ.URL("/posts/" + slug + "/edit") } class="flex flex-col gap-4">
-			if len(form.NonFieldErrors) > 0 {
-				@alert.Alert(alert.Props{Variant: alert.VariantDestructive}) {
-					@alert.Description() {
-						for _, err := range form.NonFieldErrors {
-							<p>{ err }</p>
-						}
-					}
-				}
+	@layout.AdminPage("Edit note", flash) {
+		@head("/admin", "Admin", "Edit note", "Lives at /posts/"+slug+".") {
+			<a href={ templ.URL("/posts/" + slug) } class="eigen-button">View</a>
+			@previewButton("post-form")
+			@saveButton("post-form", "Save")
+		}
+		@formErrors(form.NonFieldErrors)
+		<div class="form-groups">
+			<form id="post-form" method="POST" action={ templ.URL("/posts/" + slug + "/edit") } class="contents">
+				@postFields(form, allProjects)
+				<input type="hidden" name="version" value={ strconv.FormatInt(int64(form.Version), 10) }/>
+			</form>
+			@group("Delete", "Removes the note and its URL for good.", "") {
+				<form method="POST" action={ templ.SafeURL("/posts/" + slug + "/delete") } data-confirm="Delete this post? This cannot be undone.">
+					<button type="submit" class="danger-link">Delete note…</button>
+				</form>
 			}
-			<input type="hidden" name="version" value={ strconv.FormatInt(int64(form.Version), 10) }/>
-			@formFields(form)
-			@projectCheckboxes(allProjects, form)
-			@button.Button(button.Props{Type: button.TypeSubmit}) {
-				Update
-			}
-		</form>
+		</div>
 	}
 }

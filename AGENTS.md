@@ -14,4 +14,8 @@ Single-context — one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/ag
 
 ### Coding standards
 
-Go/templ/templui conventions adapted from *Let's Go* and *Let's Go Further* by Alex Edwards (reference copies in `docs/references/`, gitignored). See `CODING_STANDARDS.md`.
+Go/templ/Eigen UI conventions adapted from *Let's Go* and *Let's Go Further* by Alex Edwards (reference copies in `docs/references/`, gitignored). See `CODING_STANDARDS.md`.
+
+### Voice
+
+Writing as Jonathan (notes, project write-ups, site copy, About, LinkedIn): use the `writing-as-jonathan` skill (`~/.claude/skills/writing-as-jonathan/SKILL.md`).

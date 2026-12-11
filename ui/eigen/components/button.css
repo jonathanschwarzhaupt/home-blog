@@ -1,0 +1,106 @@
+@layer eigen-components {
+  /* Button: a pill, the same height everywhere. One primary per screen. */
+  .eigen-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--press);
+    padding-inline: var(--space-5);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--muted);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    white-space: nowrap;
+    outline: none;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease);
+  }
+  .eigen-button:hover { background: color-mix(in oklab, var(--muted) 70%, transparent); }
+  .eigen-button[data-kind="primary"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .eigen-button[data-kind="primary"]:hover { background: color-mix(in oklab, var(--primary) 85%, transparent); }
+  .eigen-button[data-kind="danger"] { color: var(--failed-text); }
+  .eigen-button[data-kind="danger"]:hover { background: color-mix(in oklab, var(--failed) 10%, transparent); }
+  .eigen-button:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* A button that stays pressed: a real checkbox inside it. */
+  .eigen-button:has(> input[type="checkbox"]) { position: relative; }
+  .eigen-button > input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .eigen-button:has(> input:checked),
+  .eigen-button:has(> input:checked):hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .eigen-button:has(> input:focus-visible) { box-shadow: var(--focus); }
+
+  /* A button that did its job shows a check, at the same size. */
+  .eigen-button:is([data-done], [data-copied]),
+  .eigen-button[aria-busy="true"] {
+    position: relative;
+    color: transparent;
+  }
+  .eigen-button:is([data-done], [data-copied])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--foreground);
+    -webkit-mask: url("../icons/check.svg") center / contain no-repeat;
+    mask: url("../icons/check.svg") center / contain no-repeat;
+  }
+  .eigen-button[data-kind="primary"]:is([data-done], [data-copied])::after { background: var(--primary-foreground); }
+  .eigen-button[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--muted-foreground);
+    border-top-color: var(--foreground);
+    border-radius: var(--radius-full);
+    animation: eigen-spin 0.7s linear infinite;
+  }
+
+  /* A button with only an icon in it. */
+  .eigen-button[data-icon] {
+    width: var(--press);
+    padding-inline: 0;
+    color: var(--muted-foreground);
+  }
+  .eigen-button[data-icon]:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .eigen-button[data-icon][data-kind="danger"]:hover { color: var(--failed-text); }
+  .eigen-button[data-quiet] { background: transparent; }
+  /* Quiet words: a way elsewhere under the real buttons. */
+  .eigen-button[data-muted] { color: var(--muted-foreground); }
+  .eigen-button[data-muted]:hover { color: var(--foreground); }
+  .eigen-button[data-quiet]:hover { background: var(--muted); }
+  .eigen-button[data-icon][aria-current] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* The button of a row that shares the line with a short control. */
+  @media (max-width: 39.99rem) {
+    .eigen-button[data-phone="fill"] { flex: 1; }
+  }
+}

@@ -1,0 +1,174 @@
+package layout
+
+// navItem is one entry in the glass nav. key is what a page passes as
+// current to mark itself: only the current page is emphasized, nothing is
+// highlighted otherwise (no CTA button), by design.
+type navItem struct {
+	key   string
+	href  string
+	label string
+}
+
+var navItems = []navItem{
+	{key: "notes", href: "/posts", label: "Notes"},
+	{key: "projects", href: "/projects", label: "Projects"},
+	{key: "experience", href: "/experience", label: "Experience"},
+	{key: "about", href: "/about", label: "About"},
+	{key: "work", href: "/work-with-me", label: "Work with me"},
+}
+
+// Contact links, shared by the footer, the me card and the contact card.
+const (
+	EmailAddress = "jonathan.schwarzhaupt@gmail.com"
+	LinkedInURL  = "https://linkedin.com/in/jonathanschwarzhaupt"
+	GitHubURL    = "https://github.com/jonathanschwarzhaupt"
+)
+
+// Shell is the reader-facing document: Eigen UI plus the site's own
+// stylesheet, the floating nav, and whatever the page puts in it. Home
+// uses it directly (full-bleed scene, its own closing footer); every other
+// page goes through Page, and admin pages through AdminPage.
+templ Shell(title, description, current string) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+			<title>{ pageTitle(title) }</title>
+			<meta name="description" content={ pageDescription(description) }/>
+			<meta property="og:title" content={ pageTitle(title) }/>
+			<meta property="og:description" content={ pageDescription(description) }/>
+			<meta property="og:type" content="website"/>
+			<link rel="preload" href="/static/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin/>
+			if current == "admin" {
+				<link rel="preload" href="/static/images/scene-admin.jpg" as="image" fetchpriority="high"/>
+			} else {
+				<link rel="preload" href="/static/images/scene.jpg" as="image" fetchpriority="high"/>
+			}
+			<link rel="stylesheet" href="/eigen/eigen-site.css"/>
+			<link rel="stylesheet" href="/static/css/site.css"/>
+			if Features.Admin {
+				<link rel="stylesheet" href="/static/css/admin.css"/>
+			}
+			<script src="/eigen/eigen.js" defer></script>
+			<script src="/static/js/site.js" defer></script>
+			<link rel="icon" type="image/png" href="/static/favicon.png"/>
+			<link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed.xml"/>
+			@speculationRules()
+			if !Features.Admin {
+				<script defer src="https://cloud.umami.is/script.js" data-website-id="709afd39-39d8-438d-bbc7-a094daad561d"></script>
+			}
+		</head>
+		<body>
+			<a href="#main" class="skip-link">Skip to content</a>
+			@siteNav(current)
+			{ children... }
+		</body>
+	</html>
+}
+
+// speculationRules has Chromium fetch a page as soon as the pointer rests
+// on its link, so with the view transitions in site.css moving between
+// pages feels like one app. Prefetch only, not prerender: a prerendered
+// page would run analytics for a visit that may never happen. The CSP
+// allows it via 'inline-speculation-rules'.
+templ speculationRules() {
+	<script type="speculationrules">
+		{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/admin/*"}}, {"not": {"href_matches": "/feed.xml"}}]}, "eagerness": "moderate"}]}
+	</script>
+}
+
+// Page is every page but Home: a strip of the valley under the nav, the
+// page's content in the shared column, and the plain footer.
+templ Page(title, description, current string) {
+	@Shell(title, description, current) {
+		<div class="site-banner" aria-hidden="true"></div>
+		<main id="main" class="site-main">
+			{ children... }
+		</main>
+		@SiteFooter(false)
+	}
+}
+
+// AdminPage is every admin page: the valley after hours in the banner, the
+// flash from the last save, then the page in the shared column. No footer;
+// only I see these.
+templ AdminPage(title, flash string) {
+	@Shell(title+" | Admin", "", "admin") {
+		<div class="site-banner" data-admin aria-hidden="true"></div>
+		<main id="main" class="site-main admin">
+			if flash != "" {
+				<p class="admin-flash" role="status">{ flash }</p>
+			}
+			{ children... }
+		</main>
+	}
+}
+
+// siteNav is the glass pill: the beaver mark home, then the sections. On a
+// phone it moves to the bottom of the screen and each section shrinks to
+// its icon (the label stays for screen readers).
+templ siteNav(current string) {
+	<nav class="site-nav" aria-label="Main">
+		<a
+			href="/"
+			class="site-nav-mark"
+			aria-label="Home"
+			title="Home"
+			if current == "home" {
+				aria-current="page"
+			}
+		>
+			<img src="/static/images/mark.jpg" alt="" width="40" height="40"/>
+		</a>
+		for _, item := range navItems {
+			if item.key != "work" || Features.Freelance {
+				@navLink(item.key, item.href, item.label, item.key == current)
+			}
+		}
+		if Features.Admin {
+			@navLink("admin", "/admin", "Admin", current == "admin")
+		}
+	</nav>
+}
+
+templ navLink(key, href, label string, current bool) {
+	<a
+		href={ templ.URL(href) }
+		class="site-nav-link"
+		if key == "admin" {
+			data-admin
+		}
+		if current {
+			aria-current="page"
+		}
+	>
+		@navIcon(key)
+		<span class="site-nav-label">{ label }</span>
+	</a>
+}
+
+// SiteFooter is the copyright line and contact links. glass sits it on the
+// landscape that closes Home; elsewhere it is a plain rule.
+templ SiteFooter(glass bool) {
+	<footer
+		class="site-footer"
+		if glass {
+			data-glass
+			role="contentinfo"
+		}
+	>
+		<div class="site-footer-owner">
+			if !glass {
+				<img src="/static/images/mark.jpg" alt="" width="24" height="24"/>
+			}
+			<span>© { copyrightYear() } Jonathan Schwarzhaupt, Munich</span>
+		</div>
+		<div class="site-footer-links">
+			<a href={ templ.SafeURL("mailto:" + EmailAddress) }>Email</a>
+			<a href={ templ.SafeURL(LinkedInURL) } target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a href={ templ.SafeURL(GitHubURL) } target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a href="/feed.xml">RSS</a>
+		</div>
+	</footer>
+}

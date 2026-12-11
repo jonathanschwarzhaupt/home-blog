@@ -1,0 +1,409 @@
+/* Admin pages, on top of site.css. Only the admin deployment loads it.
+   Values come from the Paper page "Admin · Window": the same ledger
+   groups as the public pages (a label column, then the fields), Eigen's
+   inputs and buttons, and the night valley in the banner. */
+
+/* The valley after hours: the beaver at its workbench, so the strip says
+   "backstage" at a glance. Cropped lower than the public banner to show it. */
+.site-banner[data-admin] {
+  background-image: url("/static/images/scene-admin.jpg");
+  background-color: var(--night-sky);
+  background-position: 78% 80%;
+}
+
+/* "Admin" sits apart from the reader sections, marked with the beaver. */
+.site-nav-link[data-admin] {
+  gap: 6px;
+  margin-left: 6px;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  box-shadow: inset 1px 0 0 var(--border);
+}
+.site-nav-link[data-admin]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--beaver);
+}
+@media (max-width: 47.99rem) {
+  .site-nav-link[data-admin] { margin-left: 0; border-radius: var(--radius-full); box-shadow: none; }
+  .site-nav-link[data-admin]::before { position: absolute; translate: 9px -9px; }
+}
+
+/* ── Page head: back link, title, lede, and the page's actions ── */
+
+.admin-head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.admin-head .page-head-text { max-width: 780px; }
+.admin-head .page-head-text p b {
+  color: var(--foreground);
+  font-weight: 400;
+}
+.admin-head-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.admin-flash {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--card);
+  box-shadow: var(--lift), inset 0 0 0 1px var(--border);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.admin-flash::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--live);
+}
+
+/* ── Groups: the label column and its fields ── */
+
+.form-groups { display: flex; flex-direction: column; }
+
+.form-group {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 48px;
+  padding: 20px 0 40px;
+  border-top: 1px solid var(--border);
+}
+
+.form-groups > .form-group:last-child { padding-bottom: 0; }
+
+.form-group-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.form-group-label h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.form-group-label p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.form-group-label p + p { padding-top: 10px; }
+
+.form-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Several small fields side by side (date, tags, projects). */
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.field[data-grow] { flex: 1 1 240px; }
+.field > label,
+.field > legend {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.field > label span { color: var(--muted-foreground); font-weight: 400; }
+
+/* Eigen's fields sit on muted fill; here they are cream on the sand page,
+   like the cards, so they read as places to type. */
+.admin :is(.eigen-input, .eigen-textarea, .admin-select) {
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition: box-shadow 150ms ease-out;
+}
+.admin :is(.eigen-input, .eigen-textarea, .admin-select):focus-visible {
+  box-shadow: inset 0 0 0 1px var(--foreground);
+}
+.admin :is(.eigen-input, .eigen-textarea)[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--failed), 0 0 0 3px color-mix(in oklab, var(--failed) 20%, transparent);
+}
+.admin .eigen-input { height: 44px; }
+.admin .eigen-input[type="date"] { width: 200px; }
+.admin .eigen-input[data-title] {
+  height: auto;
+  padding-block: 10px;
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 2.25rem;
+}
+/* Eigen keeps a transparent border on textareas so the scrollbar clears
+   the rounded corners; under the inset line it reads as a second frame. */
+.admin .eigen-textarea {
+  border: 0;
+  min-height: 112px;
+  padding: 14px 18px;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6875rem;
+}
+.admin .eigen-textarea[data-markdown] {
+  min-height: 420px;
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
+}
+.admin-select {
+  height: 44px;
+  padding-inline: 14px;
+  border: 0;
+  appearance: auto;
+}
+
+.field-error {
+  color: var(--failed-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.form-errors {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--failed) 10%, var(--card));
+  color: var(--failed-text);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+.check-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+
+/* A destructive action, alone at the end of the page. */
+.danger-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--failed-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+.danger-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Lists: plain rows, like the notes list ── */
+
+.admin-rows { display: flex; flex-direction: column; }
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 52px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.admin-row:last-child { border-bottom: 0; }
+.admin-row-lead {
+  flex: none;
+  width: 96px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.admin-row-lead[data-narrow] { width: 20px; }
+.admin-row-main {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+.admin-row-main[data-strong] { font-weight: 600; }
+.admin-row-main small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.admin-row-meta {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  text-align: right;
+}
+.admin-row-actions {
+  display: flex;
+  flex: none;
+  gap: 20px;
+}
+.admin-row-actions :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+.admin-row-actions :is(a, button):hover { text-decoration: underline; text-underline-offset: 3px; }
+.admin-row-actions button:disabled { color: var(--muted-foreground); opacity: 0.5; cursor: default; text-decoration: none; }
+
+/* The row being edited, in a list of its siblings: the beaver dot. */
+.admin-row[aria-current="true"] .admin-row-main { font-weight: 650; }
+.admin-row:not([aria-current="true"]) .admin-row-main[data-dim] { color: var(--muted-foreground); }
+.current-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background: var(--beaver);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--beaver) 15%, transparent);
+}
+
+/* ── Dashboard tiles ── */
+
+.admin-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.admin-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--lift), inset 0 0 0 1px var(--border);
+  transition: box-shadow 150ms ease-out, transform 160ms var(--ease-out);
+}
+.admin-tile:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .admin-tile:hover { box-shadow: var(--float), inset 0 0 0 1px var(--border); }
+}
+.admin-tile-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.admin-tile-title::after { content: "→"; color: var(--muted-foreground); font-weight: 400; }
+.admin-tile p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+/* ── Stats ── */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.stat-grid > div {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.stat-grid dt {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+.stat-grid dd {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+@media (max-width: 63.99rem) {
+  .form-group { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 47.99rem) {
+  .site-banner[data-admin] { background-size: 900px auto; background-position: 86% 82%; }
+  .admin-head .page-head { align-items: flex-start; }
+  .form-group { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 32px; }
+  .admin-row { flex-wrap: wrap; row-gap: 4px; }
+  .admin-row-lead { width: auto; }
+  .admin-row-main { flex-basis: 100%; order: 1; }
+  .admin-row-lead[data-narrow] + .admin-row-main { flex-basis: auto; order: 0; }
+  .admin-row-actions { order: 2; }
+}
+
+/* A form whose groups share a list with groups outside it (Delete).
+   Hidden inputs go last in a form, so the first group is :first-child. */
+.form-groups > form.contents { display: contents; }
+.form-groups > .form-group:first-child,
+.form-groups > form:first-child > .form-group:first-of-type { border-top: 2px solid var(--foreground); }
+
+/* The note preview (/admin/preview) is the public page, marked as unsaved. */
+.preview-note {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+}
+
+/* Skills: three inputs a row, under column headers. */
+.skill-grid { display: flex; flex-direction: column; gap: 8px; }
+.skill-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 96px;
+  gap: 8px;
+}
+.skill-grid-row [role="columnheader"] {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.skill-grid-row .field-error { grid-column: 1 / -1; }
+
+fieldset.field { margin: 0; padding: 0; border: 0; }
+fieldset.field > legend { margin-bottom: 8px; padding: 0; }
+
+/* A number at the end of a row (Project order). Sized here: the CSP
+   blocks style="" attributes. */
+.admin-row > .eigen-input[data-num] {
+  flex: none;
+  width: 7rem;
+}

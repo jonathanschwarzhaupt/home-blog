@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"os"
+	"strconv"
 	"time"
 )
 
@@ -21,6 +22,7 @@ type options struct {
 	limiterBurst   int
 	limiterEnabled bool
 	features       string
+	freelance      bool
 	displayVersion bool
 }
 
@@ -39,9 +41,17 @@ func parseOptions() *options {
 	flag.IntVar(&opts.limiterBurst, "limiter-burst", 4, "Rate limiter burst size per client (ignored when the admin feature is active)")
 	flag.BoolVar(&opts.limiterEnabled, "limiter-enabled", true, "Enable rate limiting (ignored when the admin feature is active)")
 	flag.StringVar(&opts.features, "features", "", `Comma-separated feature gates to enable, e.g. "admin"`)
+	flag.BoolVar(&opts.freelance, "freelance", envBool("BLOG_FREELANCE"), "Show the Work with me page and the links to it")
 	flag.BoolVar(&opts.displayVersion, "version", false, "Display version and exit")
 
 	flag.Parse()
 
 	return opts
+}
+
+// envBool is the named environment variable as a bool: false when it is
+// unset or not one of strconv.ParseBool's spellings.
+func envBool(name string) bool {
+	v, err := strconv.ParseBool(os.Getenv(name))
+	return err == nil && v
 }
